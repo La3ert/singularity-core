@@ -31,6 +31,8 @@ public class Config {
     public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T4;
     public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T5;
     public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T6;
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T7;
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T8;
     public static final ModConfigSpec.DoubleValue SOLAR_RAIN_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue SOLAR_THUNDER_MULTIPLIER;
 
@@ -68,17 +70,21 @@ public class Config {
 
         BUILDER.push("solar_panels");
         SOLAR_BASE_FE_T1 = BUILDER.comment("Base daytime generation for Solar Panel T1 (FE/t).")
-                .defineInRange("t1BaseFePerTick", 1_024L, 1L, Long.MAX_VALUE);
+                .defineInRange("t1BaseFePerTick", 512L, 1L, Long.MAX_VALUE);
         SOLAR_BASE_FE_T2 = BUILDER.comment("Base daytime generation for Solar Panel T2 (FE/t).")
-                .defineInRange("t2BaseFePerTick", 8_192L, 1L, Long.MAX_VALUE);
+                .defineInRange("t2BaseFePerTick", 2_048L, 1L, Long.MAX_VALUE);
         SOLAR_BASE_FE_T3 = BUILDER.comment("Base daytime generation for Solar Panel T3 (FE/t).")
-                .defineInRange("t3BaseFePerTick", 65_536L, 1L, Long.MAX_VALUE);
+                .defineInRange("t3BaseFePerTick", 16_384L, 1L, Long.MAX_VALUE);
         SOLAR_BASE_FE_T4 = BUILDER.comment("Base daytime generation for Solar Panel T4 (FE/t).")
-                .defineInRange("t4BaseFePerTick", 524_288L, 1L, Long.MAX_VALUE);
+                .defineInRange("t4BaseFePerTick", 65_536L, 1L, Long.MAX_VALUE);
         SOLAR_BASE_FE_T5 = BUILDER.comment("Base daytime generation for Solar Panel T5 (FE/t).")
-                .defineInRange("t5BaseFePerTick", 4_194_304L, 1L, Long.MAX_VALUE);
+                .defineInRange("t5BaseFePerTick", 524_288L, 1L, Long.MAX_VALUE);
         SOLAR_BASE_FE_T6 = BUILDER.comment("Base daytime generation for Solar Panel T6 (FE/t).")
-                .defineInRange("t6BaseFePerTick", 33_554_432L, 1L, Long.MAX_VALUE);
+                .defineInRange("t6BaseFePerTick", 2_097_152L, 1L, Long.MAX_VALUE);
+        SOLAR_BASE_FE_T7 = BUILDER.comment("Base daytime generation for Solar Panel T7 (FE/t).")
+                .defineInRange("t7BaseFePerTick", 16_777_216L, 1L, Long.MAX_VALUE);
+        SOLAR_BASE_FE_T8 = BUILDER.comment("Base daytime generation for Solar Panel T8 (FE/t).")
+                .defineInRange("t8BaseFePerTick", 67_108_864L, 1L, Long.MAX_VALUE);
         SOLAR_RAIN_MULTIPLIER = BUILDER
                 .comment("Rain multiplier on atmospheric planets (applied only when Ad Astra is loaded).")
                 .defineInRange("rainMultiplier", 0.5, 0.0, 1.0);
@@ -111,6 +117,8 @@ public class Config {
             case T4 -> SOLAR_BASE_FE_T4.getAsLong();
             case T5 -> SOLAR_BASE_FE_T5.getAsLong();
             case T6 -> SOLAR_BASE_FE_T6.getAsLong();
+            case T7 -> SOLAR_BASE_FE_T7.getAsLong();
+            case T8 -> SOLAR_BASE_FE_T8.getAsLong();
         };
     }
 }

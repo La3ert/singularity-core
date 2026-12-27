@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "singularitycore:block/solar_panel_t7_top",
+    "bottom": "singularitycore:block/solar_panel_t7_bottom",
+    "side": "singularitycore:block/solar_panel_t7_side",
+    "front": "singularitycore:block/solar_panel_t7_front"
+  }
+}

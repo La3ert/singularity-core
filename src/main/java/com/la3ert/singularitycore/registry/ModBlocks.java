@@ -61,7 +61,6 @@ public final class ModBlocks {
                                     .strength(2.5f, 5.0f)
                                     .requiresCorrectToolForDrops()
                                     .sound(SoundType.METAL)
-                                    .noOcclusion()
                     )
             );
             SOLAR_PANELS.put(tier, panel);

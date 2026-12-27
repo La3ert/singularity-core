@@ -33,7 +33,9 @@ public final class ModBlockEntities {
                     ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T3).get(),
                     ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T4).get(),
                     ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T5).get(),
-                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T6).get()
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T6).get(),
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T7).get(),
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T8).get()
             ).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarAggregatorBlockEntity>> SOLAR_AGGREGATOR =

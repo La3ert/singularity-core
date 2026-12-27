@@ -1,84 +1,9 @@
 {
-  "parent": "minecraft:block/block",
+  "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
-    "particle": "singularitycore:block/solar_panel_t6_top",
     "top": "singularitycore:block/solar_panel_t6_top",
+    "bottom": "singularitycore:block/solar_panel_t6_bottom",
     "side": "singularitycore:block/solar_panel_t6_side",
-    "bottom": "singularitycore:block/solar_panel_t6_bottom"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        6,
-        16
-      ],
-      "faces": {
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#bottom",
-          "cullface": "down"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#top"
-        },
-        "north": {
-          "uv": [
-            0,
-            10,
-            16,
-            16
-          ],
-          "texture": "#side",
-          "cullface": "north"
-        },
-        "south": {
-          "uv": [
-            0,
-            10,
-            16,
-            16
-          ],
-          "texture": "#side",
-          "cullface": "south"
-        },
-        "west": {
-          "uv": [
-            0,
-            10,
-            16,
-            16
-          ],
-          "texture": "#side",
-          "cullface": "west"
-        },
-        "east": {
-          "uv": [
-            0,
-            10,
-            16,
-            16
-          ],
-          "texture": "#side",
-          "cullface": "east"
-        }
-      }
-    }
-  ]
+    "front": "singularitycore:block/solar_panel_t6_front"
+  }
 }

@@ -6,25 +6,32 @@ import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * Six solar panel tiers (placeholder names T1-T6). Dimension modifiers activate only when Ad Astra is loaded.
+ * Eight solar panel tiers (placeholder names T1-T8) aligned with Matter tier progression.
+ * Dimension modifiers activate only when Ad Astra is loaded.
  */
 public enum SolarPanelTier implements StringRepresentable {
-    T1("solar_panel_t1", 1, 0x94A3B8,
+    T1("solar_panel_t1", 1, 0xCBD5E1,
             1.00, 1.50, 0.75, 0.50, 2.50, 0.90,
             2.00, 1.50, 2.50, 3.00, 2.00),
     T2("solar_panel_t2", 2, 0xF59E0B,
             1.00, 1.75, 0.75, 0.50, 3.00, 0.90,
             2.50, 2.00, 3.00, 4.00, 2.50),
     T3("solar_panel_t3", 3, 0x38BDF8,
-            0.15, 2.00, 0.35, 0.05, 3.50, 0.15,
-            3.00, 2.50, 4.00, 5.00, 3.00),
+            0.50, 2.00, 0.50, 0.25, 3.25, 0.45,
+            2.50, 2.00, 3.50, 4.00, 2.50),
     T4("solar_panel_t4", 4, 0x34D399,
-            0.10, 2.00, 0.25, 0.05, 3.50, 0.10,
+            0.20, 2.00, 0.35, 0.10, 3.50, 0.20,
             3.00, 2.50, 4.00, 5.00, 3.00),
-    T5("solar_panel_t5", 5, 0xC084FC,
-            0.00, 2.00, 0.00, 0.00, 4.00, 0.00,
+    T5("solar_panel_t5", 5, 0xA855F7,
+            0.15, 2.00, 0.25, 0.05, 3.75, 0.15,
+            3.00, 2.50, 4.00, 5.00, 3.00),
+    T6("solar_panel_t6", 6, 0xEC4899,
+            0.10, 2.25, 0.15, 0.05, 4.00, 0.10,
             3.00, 2.50, 4.50, 6.00, 3.50),
-    T6("solar_panel_t6", 6, 0xFBBF24,
+    T7("solar_panel_t7", 7, 0xEF4444,
+            0.00, 2.50, 0.00, 0.00, 4.50, 0.00,
+            3.50, 2.75, 5.00, 7.00, 4.00),
+    T8("solar_panel_t8", 8, 0xFBBF24,
             0.00, 2.50, 0.00, 0.00, 5.00, 0.00,
             4.00, 3.00, 6.00, 8.00, 4.50);
 
