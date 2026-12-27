@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "singularitycore:block/matter_generator_advanced_side",
+    "north": "singularitycore:block/matter_generator_advanced_front_active",
+    "south": "singularitycore:block/matter_generator_advanced_side",
+    "east": "singularitycore:block/matter_generator_advanced_side",
+    "west": "singularitycore:block/matter_generator_advanced_side",
+    "up": "singularitycore:block/matter_generator_advanced_top",
+    "down": "singularitycore:block/matter_generator_advanced_bottom"
+  }
+}

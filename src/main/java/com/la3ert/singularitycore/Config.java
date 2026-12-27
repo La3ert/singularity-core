@@ -1,5 +1,7 @@
 package com.la3ert.singularitycore;
 
+import com.la3ert.singularitycore.matter.MatterTier;
+
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class Config {
@@ -9,5 +11,64 @@ public class Config {
             .comment("Efficiency multiplier for the Solar Aggregator in atmospheric dimensions (0.9 = 90% / -10% penalty).")
             .defineInRange("solarAggregatorEarthEfficiency", 0.9, 0.0, 1.0);
 
+    public static final ModConfigSpec.LongValue GEN_MAX_FE_BASIC;
+    public static final ModConfigSpec.LongValue GEN_MAX_FE_ADVANCED;
+    public static final ModConfigSpec.LongValue GEN_MAX_FE_DRACONIC;
+
+    public static final ModConfigSpec.LongValue MATTER_COST_T1;
+    public static final ModConfigSpec.LongValue MATTER_COST_T2;
+    public static final ModConfigSpec.LongValue MATTER_COST_T3;
+    public static final ModConfigSpec.LongValue MATTER_COST_T4;
+    public static final ModConfigSpec.LongValue MATTER_COST_T5;
+    public static final ModConfigSpec.LongValue MATTER_COST_T6;
+    public static final ModConfigSpec.LongValue MATTER_COST_T7;
+    public static final ModConfigSpec.LongValue MATTER_COST_T8;
+
+    static {
+        BUILDER.push("matter_generators");
+        GEN_MAX_FE_BASIC = BUILDER
+                .comment("Maximum FE/t accepted by Basic Matter Generator (T1-T2 samples).")
+                .defineInRange("basicMaxFePerTick", 100_000L, 1L, Long.MAX_VALUE);
+        GEN_MAX_FE_ADVANCED = BUILDER
+                .comment("Maximum FE/t accepted by Advanced Matter Generator (T1-T4 samples).")
+                .defineInRange("advancedMaxFePerTick", 5_000_000L, 1L, Long.MAX_VALUE);
+        GEN_MAX_FE_DRACONIC = BUILDER
+                .comment("Maximum FE/t accepted by Draconic Matter Generator (T1-T6 samples).")
+                .defineInRange("draconicMaxFePerTick", 100_000_000L, 1L, Long.MAX_VALUE);
+        BUILDER.pop();
+
+        BUILDER.push("matter_costs");
+        MATTER_COST_T1 = BUILDER.comment("Energy cost per T1 Matter (FE).")
+                .defineInRange("t1Cost", 50_000L, 1L, Long.MAX_VALUE);
+        MATTER_COST_T2 = BUILDER.comment("Energy cost per T2 Matter (FE).")
+                .defineInRange("t2Cost", 500_000L, 1L, Long.MAX_VALUE);
+        MATTER_COST_T3 = BUILDER.comment("Energy cost per T3 Matter (FE).")
+                .defineInRange("t3Cost", 5_000_000L, 1L, Long.MAX_VALUE);
+        MATTER_COST_T4 = BUILDER.comment("Energy cost per T4 Matter (FE).")
+                .defineInRange("t4Cost", 50_000_000L, 1L, Long.MAX_VALUE);
+        MATTER_COST_T5 = BUILDER.comment("Energy cost per T5 Matter (FE).")
+                .defineInRange("t5Cost", 500_000_000L, 1L, Long.MAX_VALUE);
+        MATTER_COST_T6 = BUILDER.comment("Energy cost per T6 Matter (FE).")
+                .defineInRange("t6Cost", 5_000_000_000L, 1L, Long.MAX_VALUE);
+        MATTER_COST_T7 = BUILDER.comment("Energy cost per T7 Matter (FE).")
+                .defineInRange("t7Cost", 50_000_000_000L, 1L, Long.MAX_VALUE);
+        MATTER_COST_T8 = BUILDER.comment("Energy cost per T8 Matter (FE).")
+                .defineInRange("t8Cost", 500_000_000_000L, 1L, Long.MAX_VALUE);
+        BUILDER.pop();
+    }
+
     static final ModConfigSpec SPEC = BUILDER.build();
+
+    public static long getMatterCost(MatterTier tier) {
+        return switch (tier) {
+            case T1 -> MATTER_COST_T1.getAsLong();
+            case T2 -> MATTER_COST_T2.getAsLong();
+            case T3 -> MATTER_COST_T3.getAsLong();
+            case T4 -> MATTER_COST_T4.getAsLong();
+            case T5 -> MATTER_COST_T5.getAsLong();
+            case T6 -> MATTER_COST_T6.getAsLong();
+            case T7 -> MATTER_COST_T7.getAsLong();
+            case T8 -> MATTER_COST_T8.getAsLong();
+        };
+    }
 }

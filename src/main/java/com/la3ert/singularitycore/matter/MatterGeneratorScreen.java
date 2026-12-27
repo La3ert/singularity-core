@@ -1,0 +1,131 @@
+package com.la3ert.singularitycore.matter;
+
+import java.util.List;
+
+import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.util.EnergyFormat;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+
+public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGeneratorMenu> {
+    private static final ResourceLocation TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "textures/gui/matter_generator.png");
+
+    private static final int BAR_X = 52;
+    private static final int BAR_Y = 50;
+    private static final int BAR_W = 52;
+    private static final int BAR_H = 12;
+
+    public MatterGeneratorScreen(MatterGeneratorMenu menu, Inventory playerInventory, Component title) {
+        super(menu, playerInventory, title);
+        this.imageWidth = 176;
+        this.imageHeight = 182;
+        this.inventoryLabelX = 8;
+        this.inventoryLabelY = 89;
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+        int x = this.leftPos;
+        int y = this.topPos;
+        guiGraphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
+
+        long progress = menu.getProgressEnergy();
+        long required = menu.getRequiredEnergy();
+        if (required > 0L && progress > 0L) {
+            double ratio = Math.min(1.0, (double) progress / (double) required);
+            int filled = (int) Math.round(ratio * BAR_W);
+            if (filled > 0) {
+                guiGraphics.blit(TEXTURE, x + BAR_X, y + BAR_Y, 176, 0, filled, BAR_H);
+            }
+        }
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        MatterGeneratorTier genTier = menu.getGeneratorTier();
+
+        // Top dark header display: title on left, FE/t cap on right
+        String shortTitle = this.title.getString();
+        guiGraphics.drawString(this.font, shortTitle, 11, 11, genTier.getColor(), false);
+
+        long maxCap = genTier.getMaxFePerTick();
+        String capStr = maxCap == Long.MAX_VALUE ? "∞/t" : EnergyFormat.formatRate(maxCap);
+        int capW = this.font.width(capStr);
+        guiGraphics.drawString(this.font, capStr, 164 - capW, 11, 0x94A3B8, false);
+
+        // Middle-left dark readout: progress or status warning
+        int status = menu.getStatus();
+        long progress = menu.getProgressEnergy();
+        long required = menu.getRequiredEnergy();
+        if (status == MatterGeneratorBlockEntity.STATUS_NO_SAMPLE) {
+            guiGraphics.drawString(this.font,
+                    Component.translatable("gui.singularitycore.status.no_sample"),
+                    11, 32, 0x94A3B8, false);
+        } else if (status == MatterGeneratorBlockEntity.STATUS_TIER_TOO_HIGH) {
+            guiGraphics.drawString(this.font,
+                    Component.translatable("gui.singularitycore.status.tier_too_high", genTier.getMaxSampleTier()),
+                    11, 32, 0xF87171, false);
+        } else if (status == MatterGeneratorBlockEntity.STATUS_OUTPUT_FULL) {
+            guiGraphics.drawString(this.font,
+                    Component.translatable("gui.singularitycore.status.output_full"),
+                    11, 32, 0xFBBF24, false);
+        } else {
+            double pct = required > 0L ? Math.min(100.0, (double) progress * 100.0 / (double) required) : 0.0;
+            String progLine = String.format("%.1f%%  %s", pct, EnergyFormat.formatFe(required));
+            guiGraphics.drawString(this.font, progLine, 11, 32, 0xE2E8F0, false);
+        }
+
+        // Lower-left dark readout: live FE/t input and live speed / ETA
+        long fePerTick = menu.getFePerTick();
+        String rateLine = EnergyFormat.formatRate(fePerTick);
+        String speedLine;
+        if (fePerTick > 0L && required > 0L) {
+            double fePerSec = (double) fePerTick * 20.0;
+            double itemsPerSec = fePerSec / (double) required;
+            if (itemsPerSec >= 1.0) {
+                speedLine = EnergyFormat.formatThroughputPerSec(itemsPerSec);
+            } else {
+                speedLine = EnergyFormat.formatDurationSeconds((double) required / fePerSec);
+            }
+        } else {
+            speedLine = "—";
+        }
+        guiGraphics.drawString(this.font, rateLine, 11, 71, fePerTick > 0L ? 0x38BDF8 : 0x64748B, false);
+        int speedW = this.font.width(speedLine);
+        guiGraphics.drawString(this.font, speedLine, 102 - speedW, 71, fePerTick > 0L ? 0x34D399 : 0x64748B, false);
+
+        // Player inventory label
+        guiGraphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x334155, false);
+    }
+
+    @Override
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        this.renderTooltip(guiGraphics, mouseX, mouseY);
+
+        if (isHovering(BAR_X - 1, BAR_Y - 1, BAR_W + 2, BAR_H + 2, mouseX, mouseY)) {
+            long progress = menu.getProgressEnergy();
+            long required = menu.getRequiredEnergy();
+            long fePerTick = menu.getFePerTick();
+            long maxCap = menu.getGeneratorTier().getMaxFePerTick();
+            String capStr = maxCap == Long.MAX_VALUE
+                    ? Component.translatable("tooltip.singularitycore.unlimited").getString()
+                    : EnergyFormat.formatRate(maxCap);
+            List<Component> lines = List.of(
+                    Component.literal(EnergyFormat.formatExactFe(progress) + " / " + EnergyFormat.formatExactFe(required))
+                            .withStyle(ChatFormatting.AQUA),
+                    Component.translatable("gui.singularitycore.tooltip.input", EnergyFormat.formatRate(fePerTick))
+                            .withStyle(ChatFormatting.GRAY),
+                    Component.translatable("gui.singularitycore.tooltip.cap", capStr)
+                            .withStyle(ChatFormatting.DARK_GRAY)
+            );
+            guiGraphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
+        }
+    }
+}

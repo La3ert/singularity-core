@@ -4,15 +4,23 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.la3ert.singularitycore.matter.MatterGeneratorTier;
+import com.la3ert.singularitycore.matter.MatterTier;
+import com.la3ert.singularitycore.registry.ModBlockEntities;
+import com.la3ert.singularitycore.registry.ModBlocks;
+import com.la3ert.singularitycore.registry.ModItems;
+import com.la3ert.singularitycore.registry.ModMenus;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -21,25 +29,34 @@ public class SingularityCore {
     public static final String MOD_ID = "singularitycore";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MOD_ID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB =
             CREATIVE_MODE_TABS.register("main", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + MOD_ID))
-                    .icon(() -> Items.NETHER_STAR.getDefaultInstance())
+                    .icon(() -> ModItems.MATTER.get(MatterTier.T8).get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
-                        // Mod items and blocks will be added here as modules are implemented.
+                        for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
+                            output.accept(ModItems.MATTER_GENERATOR_ITEMS.get(tier).get());
+                        }
+                        for (MatterTier tier : MatterTier.values()) {
+                            output.accept(ModItems.MATTER_SAMPLES.get(tier).get());
+                        }
+                        for (MatterTier tier : MatterTier.values()) {
+                            output.accept(ModItems.MATTER.get(tier).get());
+                        }
                     })
                     .build());
 
     public SingularityCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::registerCapabilities);
 
-        BLOCKS.register(modEventBus);
-        ITEMS.register(modEventBus);
+        ModBlocks.BLOCKS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -48,5 +65,18 @@ public class SingularityCore {
     private void commonSetup(FMLCommonSetupEvent event) {
         LOGGER.info("Singularity Core initialized (solarAggregatorEarthEfficiency={})",
                 Config.SOLAR_AGGREGATOR_EARTH_EFFICIENCY.getAsDouble());
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.MATTER_GENERATOR.get(),
+                (be, side) -> be.getEnergyStorage()
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.MATTER_GENERATOR.get(),
+                (be, side) -> be.getAutomationOutputHandler()
+        );
     }
 }

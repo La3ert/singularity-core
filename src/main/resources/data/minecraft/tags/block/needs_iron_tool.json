@@ -1,0 +1,8 @@
+{
+  "values": [
+    "singularitycore:matter_generator_basic",
+    "singularitycore:matter_generator_advanced",
+    "singularitycore:matter_generator_draconic",
+    "singularitycore:matter_generator_quantum"
+  ]
+}

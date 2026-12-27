@@ -1,7 +1,48 @@
 {
   "itemGroup.singularitycore": "Singularity Core",
+
+  "block.singularitycore.matter_generator_basic": "Базовый ген. материи",
+  "block.singularitycore.matter_generator_advanced": "Продв. ген. материи",
+  "block.singularitycore.matter_generator_draconic": "Драконий ген. материи",
+  "block.singularitycore.matter_generator_quantum": "Квантовый ген. материи",
+
+  "item.singularitycore.matter_t1": "Каменная материя (Т1)",
+  "item.singularitycore.matter_t2": "Индустриальная материя (Т2)",
+  "item.singularitycore.matter_t3": "Флюкс-материя (Т3)",
+  "item.singularitycore.matter_t4": "Изотопная материя (Т4)",
+  "item.singularitycore.matter_t5": "Виверновая материя (Т5)",
+  "item.singularitycore.matter_t6": "Антиматериальная материя (Т6)",
+  "item.singularitycore.matter_t7": "Хаотическая материя (Т7)",
+  "item.singularitycore.matter_t8": "Сингулярная материя (Т8)",
+
+  "item.singularitycore.matter_sample_t1": "Образец материи (Т1)",
+  "item.singularitycore.matter_sample_t2": "Образец материи (Т2)",
+  "item.singularitycore.matter_sample_t3": "Образец материи (Т3)",
+  "item.singularitycore.matter_sample_t4": "Образец материи (Т4)",
+  "item.singularitycore.matter_sample_t5": "Образец материи (Т5)",
+  "item.singularitycore.matter_sample_t6": "Образец материи (Т6)",
+  "item.singularitycore.matter_sample_t7": "Образец материи (Т7)",
+  "item.singularitycore.matter_sample_t8": "Образец материи (Т8)",
+
+  "tooltip.singularitycore.tier": "Тир %s",
+  "tooltip.singularitycore.matter_cost": "Цена синтеза: %s",
+  "tooltip.singularitycore.sample_min_generator": "Мин. генератор: %s",
+  "tooltip.singularitycore.sample_not_consumed": "Не расходуется при синтезе",
+  "tooltip.singularitycore.generator_samples": "Образцы: %s",
+  "tooltip.singularitycore.generator_max_fe": "Потолок ввода: %s",
+  "tooltip.singularitycore.generator_no_min": "Без мин. порога FE/t",
+  "tooltip.singularitycore.unlimited": "Безлимит",
+
+  "gui.singularitycore.status.no_sample": "Нужен образец",
+  "gui.singularitycore.status.tier_too_high": "Макс. тир: Т%s",
+  "gui.singularitycore.status.output_full": "Выход заполнен",
+  "gui.singularitycore.tooltip.input": "Приток: %s",
+  "gui.singularitycore.tooltip.cap": "Потолок: %s",
+
   "singularitycore.configuration.title": "Настройки Singularity Core",
   "singularitycore.configuration.section.singularitycore.common.toml": "Общие настройки",
   "singularitycore.configuration.section.singularitycore.common.toml.title": "Общие настройки",
-  "singularitycore.configuration.solarAggregatorEarthEfficiency": "Эффективность Солнечного Агрегатора на Земле"
+  "singularitycore.configuration.solarAggregatorEarthEfficiency": "Эффективность Солнечного Агрегатора на Земле",
+  "singularitycore.configuration.matter_generators": "Генераторы Материи",
+  "singularitycore.configuration.matter_costs": "Стоимость Материи (FE)"
 }
