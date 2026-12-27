@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -80,6 +81,10 @@ public class SideConfigDrawer {
         int w = expanded ? DRAWER_W : TAB_W;
         int h = expanded ? DRAWER_H : TAB_H;
         return inside(mouseX, mouseY, x, y, w, h);
+    }
+
+    public Rect2i getBounds(int x, int y) {
+        return new Rect2i(x, y, expanded ? DRAWER_W : TAB_W, expanded ? DRAWER_H : TAB_H);
     }
 
     public void render(GuiGraphics g, Font font, int x, int y, int mouseX, int mouseY) {

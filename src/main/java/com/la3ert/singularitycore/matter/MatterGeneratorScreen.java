@@ -3,6 +3,7 @@ package com.la3ert.singularitycore.matter;
 import java.util.List;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.sideconfig.ISideConfigScreen;
 import com.la3ert.singularitycore.sideconfig.SideChannel;
 import com.la3ert.singularitycore.sideconfig.SideConfigDrawer;
 import com.la3ert.singularitycore.util.EnergyFormat;
@@ -10,11 +11,12 @@ import com.la3ert.singularitycore.util.EnergyFormat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGeneratorMenu> {
+public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGeneratorMenu> implements ISideConfigScreen {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "textures/gui/matter_generator.png");
 
@@ -151,5 +153,10 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
             return false;
         }
         return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton);
+    }
+
+    @Override
+    public List<Rect2i> getSideConfigExtraAreas() {
+        return List.of(sideConfigDrawer.getBounds(this.leftPos + this.imageWidth, this.topPos + 6));
     }
 }
