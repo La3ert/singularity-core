@@ -1,6 +1,7 @@
 package com.la3ert.singularitycore;
 
 import com.la3ert.singularitycore.matter.MatterTier;
+import com.la3ert.singularitycore.solar.SolarPanelTier;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -23,6 +24,15 @@ public class Config {
     public static final ModConfigSpec.LongValue MATTER_COST_T6;
     public static final ModConfigSpec.LongValue MATTER_COST_T7;
     public static final ModConfigSpec.LongValue MATTER_COST_T8;
+
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T1;
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T2;
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T3;
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T4;
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T5;
+    public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T6;
+    public static final ModConfigSpec.DoubleValue SOLAR_RAIN_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue SOLAR_THUNDER_MULTIPLIER;
 
     static {
         BUILDER.push("matter_generators");
@@ -55,6 +65,27 @@ public class Config {
         MATTER_COST_T8 = BUILDER.comment("Energy cost per T8 Matter (FE).")
                 .defineInRange("t8Cost", 500_000_000_000L, 1L, Long.MAX_VALUE);
         BUILDER.pop();
+
+        BUILDER.push("solar_panels");
+        SOLAR_BASE_FE_T1 = BUILDER.comment("Base daytime generation for Solar Panel T1 (FE/t).")
+                .defineInRange("t1BaseFePerTick", 1_024L, 1L, Long.MAX_VALUE);
+        SOLAR_BASE_FE_T2 = BUILDER.comment("Base daytime generation for Solar Panel T2 (FE/t).")
+                .defineInRange("t2BaseFePerTick", 8_192L, 1L, Long.MAX_VALUE);
+        SOLAR_BASE_FE_T3 = BUILDER.comment("Base daytime generation for Solar Panel T3 (FE/t).")
+                .defineInRange("t3BaseFePerTick", 65_536L, 1L, Long.MAX_VALUE);
+        SOLAR_BASE_FE_T4 = BUILDER.comment("Base daytime generation for Solar Panel T4 (FE/t).")
+                .defineInRange("t4BaseFePerTick", 524_288L, 1L, Long.MAX_VALUE);
+        SOLAR_BASE_FE_T5 = BUILDER.comment("Base daytime generation for Solar Panel T5 (FE/t).")
+                .defineInRange("t5BaseFePerTick", 4_194_304L, 1L, Long.MAX_VALUE);
+        SOLAR_BASE_FE_T6 = BUILDER.comment("Base daytime generation for Solar Panel T6 (FE/t).")
+                .defineInRange("t6BaseFePerTick", 33_554_432L, 1L, Long.MAX_VALUE);
+        SOLAR_RAIN_MULTIPLIER = BUILDER
+                .comment("Rain multiplier on atmospheric planets (applied only when Ad Astra is loaded).")
+                .defineInRange("rainMultiplier", 0.5, 0.0, 1.0);
+        SOLAR_THUNDER_MULTIPLIER = BUILDER
+                .comment("Thunderstorm multiplier on atmospheric planets (applied only when Ad Astra is loaded).")
+                .defineInRange("thunderMultiplier", 0.25, 0.0, 1.0);
+        BUILDER.pop();
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();
@@ -69,6 +100,17 @@ public class Config {
             case T6 -> MATTER_COST_T6.getAsLong();
             case T7 -> MATTER_COST_T7.getAsLong();
             case T8 -> MATTER_COST_T8.getAsLong();
+        };
+    }
+
+    public static long getSolarBaseFe(SolarPanelTier tier) {
+        return switch (tier) {
+            case T1 -> SOLAR_BASE_FE_T1.getAsLong();
+            case T2 -> SOLAR_BASE_FE_T2.getAsLong();
+            case T3 -> SOLAR_BASE_FE_T3.getAsLong();
+            case T4 -> SOLAR_BASE_FE_T4.getAsLong();
+            case T5 -> SOLAR_BASE_FE_T5.getAsLong();
+            case T6 -> SOLAR_BASE_FE_T6.getAsLong();
         };
     }
 }

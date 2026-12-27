@@ -12,6 +12,7 @@ import com.la3ert.singularitycore.registry.ModBlocks;
 import com.la3ert.singularitycore.registry.ModDataComponents;
 import com.la3ert.singularitycore.registry.ModItems;
 import com.la3ert.singularitycore.registry.ModMenus;
+import com.la3ert.singularitycore.solar.SolarPanelTier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -41,6 +42,10 @@ public class SingularityCore {
                     .displayItems((parameters, output) -> {
                         for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
                             output.accept(ModItems.MATTER_GENERATOR_ITEMS.get(tier).get());
+                        }
+                        output.accept(ModItems.SOLAR_AGGREGATOR_ITEM.get());
+                        for (SolarPanelTier tier : SolarPanelTier.values()) {
+                            output.accept(ModItems.SOLAR_PANEL_ITEMS.get(tier).get());
                         }
                         output.accept(ModItems.CONFIGURATION_CARD.get());
                         for (MatterTier tier : MatterTier.values()) {
@@ -81,6 +86,21 @@ public class SingularityCore {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.MATTER_GENERATOR.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.SOLAR_PANEL.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.SOLAR_AGGREGATOR.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.SOLAR_AGGREGATOR.get(),
                 (be, side) -> be.getItemHandlerForSide(side)
         );
     }

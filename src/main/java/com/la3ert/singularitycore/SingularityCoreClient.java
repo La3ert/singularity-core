@@ -4,6 +4,8 @@ import com.la3ert.singularitycore.matter.MatterGeneratorScreen;
 import com.la3ert.singularitycore.registry.ModDataComponents;
 import com.la3ert.singularitycore.registry.ModItems;
 import com.la3ert.singularitycore.registry.ModMenus;
+import com.la3ert.singularitycore.solar.SolarAggregatorScreen;
+import com.la3ert.singularitycore.solar.SolarPanelScreen;
 
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -35,5 +37,7 @@ public class SingularityCoreClient {
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.MATTER_GENERATOR.get(), MatterGeneratorScreen::new);
+        event.register(ModMenus.SOLAR_PANEL.get(), SolarPanelScreen::new);
+        event.register(ModMenus.SOLAR_AGGREGATOR.get(), SolarAggregatorScreen::new);
     }
 }

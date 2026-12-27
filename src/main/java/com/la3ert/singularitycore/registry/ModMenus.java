@@ -2,6 +2,8 @@ package com.la3ert.singularitycore.registry;
 
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.matter.MatterGeneratorMenu;
+import com.la3ert.singularitycore.solar.SolarAggregatorMenu;
+import com.la3ert.singularitycore.solar.SolarPanelMenu;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -15,6 +17,10 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<MatterGeneratorMenu>> MATTER_GENERATOR =
             MENUS.register("matter_generator", () -> IMenuTypeExtension.create(MatterGeneratorMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<SolarPanelMenu>> SOLAR_PANEL =
+            MENUS.register("solar_panel", () -> IMenuTypeExtension.create(SolarPanelMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<SolarAggregatorMenu>> SOLAR_AGGREGATOR =
+            MENUS.register("solar_aggregator", () -> IMenuTypeExtension.create(SolarAggregatorMenu::new));
 
     private ModMenus() {}
 }

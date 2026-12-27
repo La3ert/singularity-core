@@ -6,6 +6,9 @@ import java.util.Map;
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlock;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
+import com.la3ert.singularitycore.solar.SolarAggregatorBlock;
+import com.la3ert.singularitycore.solar.SolarPanelBlock;
+import com.la3ert.singularitycore.solar.SolarPanelTier;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -18,6 +21,19 @@ public final class ModBlocks {
 
     public static final Map<MatterGeneratorTier, DeferredBlock<MatterGeneratorBlock>> MATTER_GENERATORS =
             new EnumMap<>(MatterGeneratorTier.class);
+    public static final Map<SolarPanelTier, DeferredBlock<SolarPanelBlock>> SOLAR_PANELS =
+            new EnumMap<>(SolarPanelTier.class);
+    public static final DeferredBlock<SolarAggregatorBlock> SOLAR_AGGREGATOR = BLOCKS.register(
+            "solar_aggregator",
+            () -> new SolarAggregatorBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.5f, 6.0f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> state.getValue(SolarAggregatorBlock.ACTIVE) ? 8 : 0)
+            )
+    );
 
     static {
         for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
@@ -34,6 +50,21 @@ public final class ModBlocks {
                     )
             );
             MATTER_GENERATORS.put(tier, block);
+        }
+        for (SolarPanelTier tier : SolarPanelTier.values()) {
+            DeferredBlock<SolarPanelBlock> panel = BLOCKS.register(
+                    tier.getBlockId(),
+                    () -> new SolarPanelBlock(
+                            tier,
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.METAL)
+                                    .strength(2.5f, 5.0f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.METAL)
+                                    .noOcclusion()
+                    )
+            );
+            SOLAR_PANELS.put(tier, panel);
         }
     }
 

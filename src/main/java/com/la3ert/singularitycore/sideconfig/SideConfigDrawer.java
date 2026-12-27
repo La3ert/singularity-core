@@ -55,9 +55,10 @@ public class SideConfigDrawer {
     private final Supplier<MachineSideConfig> configSupplier;
     private final Predicate<SideChannel> supportsAutoInput;
     private final Predicate<SideChannel> supportsAutoOutput;
+    private final List<SideChannel> channels;
 
     private boolean expanded;
-    private SideChannel activeChannel = SideChannel.ITEM;
+    private SideChannel activeChannel;
 
     public SideConfigDrawer(
             Supplier<BlockPos> posSupplier,
@@ -66,11 +67,25 @@ public class SideConfigDrawer {
             Predicate<SideChannel> supportsAutoInput,
             Predicate<SideChannel> supportsAutoOutput
     ) {
+        this(posSupplier, facingSupplier, configSupplier, supportsAutoInput, supportsAutoOutput,
+                List.of(SideChannel.ITEM, SideChannel.ENERGY));
+    }
+
+    public SideConfigDrawer(
+            Supplier<BlockPos> posSupplier,
+            Supplier<Direction> facingSupplier,
+            Supplier<MachineSideConfig> configSupplier,
+            Predicate<SideChannel> supportsAutoInput,
+            Predicate<SideChannel> supportsAutoOutput,
+            List<SideChannel> channels
+    ) {
         this.posSupplier = posSupplier;
         this.facingSupplier = facingSupplier;
         this.configSupplier = configSupplier;
         this.supportsAutoInput = supportsAutoInput;
         this.supportsAutoOutput = supportsAutoOutput;
+        this.channels = channels.isEmpty() ? List.of(SideChannel.ENERGY) : List.copyOf(channels);
+        this.activeChannel = this.channels.get(0);
     }
 
     public boolean isExpanded() {
@@ -128,10 +143,17 @@ public class SideConfigDrawer {
         drawCentered(g, font, "×", x + 78, y + 6, closeHover ? 0xFFFFFFFF : 0xFFCBD5E1);
 
         // Channel tabs
-        drawChannelTab(g, font, x + 5, y + 20, 48, 14,
-                SideChannel.ITEM, "gui.singularitycore.channel.item", 0xFF38BDF8, mouseX, mouseY);
-        drawChannelTab(g, font, x + 55, y + 20, 28, 14,
-                SideChannel.ENERGY, "gui.singularitycore.channel.energy", 0xFF34D399, mouseX, mouseY);
+        if (channels.size() == 1) {
+            SideChannel only = channels.get(0);
+            drawChannelTab(g, font, x + 5, y + 20, 78, 14,
+                    only, only.getTranslationKey(),
+                    only == SideChannel.ENERGY ? 0xFF34D399 : 0xFF38BDF8, mouseX, mouseY);
+        } else {
+            drawChannelTab(g, font, x + 5, y + 20, 48, 14,
+                    SideChannel.ITEM, "gui.singularitycore.channel.item", 0xFF38BDF8, mouseX, mouseY);
+            drawChannelTab(g, font, x + 55, y + 20, 28, 14,
+                    SideChannel.ENERGY, "gui.singularitycore.channel.energy", 0xFF34D399, mouseX, mouseY);
+        }
 
         // 3x3 face matrix
         MachineSideConfig config = configSupplier.get();
@@ -327,19 +349,21 @@ public class SideConfigDrawer {
         }
 
         // Channel tabs
-        if (inside(mouseX, mouseY, x + 5, y + 20, 48, 14)) {
-            if (activeChannel != SideChannel.ITEM) {
-                activeChannel = SideChannel.ITEM;
-                playClick();
+        if (channels.size() > 1) {
+            if (inside(mouseX, mouseY, x + 5, y + 20, 48, 14)) {
+                if (activeChannel != SideChannel.ITEM) {
+                    activeChannel = SideChannel.ITEM;
+                    playClick();
+                }
+                return true;
             }
-            return true;
-        }
-        if (inside(mouseX, mouseY, x + 55, y + 20, 28, 14)) {
-            if (activeChannel != SideChannel.ENERGY) {
-                activeChannel = SideChannel.ENERGY;
-                playClick();
+            if (inside(mouseX, mouseY, x + 55, y + 20, 28, 14)) {
+                if (activeChannel != SideChannel.ENERGY) {
+                    activeChannel = SideChannel.ENERGY;
+                    playClick();
+                }
+                return true;
             }
-            return true;
         }
 
         BlockPos pos = posSupplier.get();

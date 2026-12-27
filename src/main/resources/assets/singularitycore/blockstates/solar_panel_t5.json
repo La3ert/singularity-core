@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "singularitycore:block/solar_panel_t5"
+    },
+    "facing=south": {
+      "model": "singularitycore:block/solar_panel_t5",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "singularitycore:block/solar_panel_t5",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "singularitycore:block/solar_panel_t5",
+      "y": 90
+    }
+  }
+}

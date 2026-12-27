@@ -48,6 +48,26 @@ public class MachineSideConfig {
         return config;
     }
 
+    public static MachineSideConfig solarPanelDefault() {
+        MachineSideConfig config = new MachineSideConfig();
+        for (RelativeSide side : RelativeSide.values()) {
+            config.setMode(SideChannel.ENERGY, side, side == RelativeSide.TOP ? SideMode.NONE : SideMode.OUTPUT);
+        }
+        config.energyAutoInput = false;
+        config.energyAutoOutput = true;
+        return config;
+    }
+
+    public static MachineSideConfig solarAggregatorDefault() {
+        MachineSideConfig config = new MachineSideConfig();
+        for (RelativeSide side : RelativeSide.values()) {
+            config.setMode(SideChannel.ENERGY, side, side == RelativeSide.TOP ? SideMode.NONE : SideMode.OUTPUT);
+        }
+        config.energyAutoInput = false;
+        config.energyAutoOutput = true;
+        return config;
+    }
+
     public static MachineSideConfig fromPacked(int packed) {
         MachineSideConfig config = new MachineSideConfig();
         config.unpack(packed);

@@ -3,6 +3,9 @@ package com.la3ert.singularitycore.registry;
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
+import com.la3ert.singularitycore.solar.SolarAggregatorBlockEntity;
+import com.la3ert.singularitycore.solar.SolarPanelBlockEntity;
+import com.la3ert.singularitycore.solar.SolarPanelTier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -20,6 +23,23 @@ public final class ModBlockEntities {
                     ModBlocks.MATTER_GENERATORS.get(MatterGeneratorTier.ADVANCED).get(),
                     ModBlocks.MATTER_GENERATORS.get(MatterGeneratorTier.DRACONIC).get(),
                     ModBlocks.MATTER_GENERATORS.get(MatterGeneratorTier.QUANTUM).get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL =
+            BLOCK_ENTITIES.register("solar_panel", () -> BlockEntityType.Builder.of(
+                    SolarPanelBlockEntity::new,
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T1).get(),
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T2).get(),
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T3).get(),
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T4).get(),
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T5).get(),
+                    ModBlocks.SOLAR_PANELS.get(SolarPanelTier.T6).get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarAggregatorBlockEntity>> SOLAR_AGGREGATOR =
+            BLOCK_ENTITIES.register("solar_aggregator", () -> BlockEntityType.Builder.of(
+                    SolarAggregatorBlockEntity::new,
+                    ModBlocks.SOLAR_AGGREGATOR.get()
             ).build(null));
 
     private ModBlockEntities() {}
