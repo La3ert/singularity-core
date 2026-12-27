@@ -1,8 +1,10 @@
 package com.la3ert.singularitycore.matter;
 
 import com.la3ert.singularitycore.registry.ModMenus;
+import com.la3ert.singularitycore.sideconfig.MachineSideConfig;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -108,6 +110,22 @@ public class MatterGeneratorMenu extends AbstractContainerMenu {
 
     public int getStatus() {
         return data.get(13);
+    }
+
+    public BlockPos getBlockPos() {
+        return blockEntity.getBlockPos();
+    }
+
+    public Direction getFrontFacing() {
+        return blockEntity.getFrontFacing();
+    }
+
+    public int getPackedSideConfig() {
+        return (data.get(14) & 0xFFFF) | ((data.get(15) & 0xFFFF) << 16);
+    }
+
+    public MachineSideConfig getSideConfig() {
+        return MachineSideConfig.fromPacked(getPackedSideConfig());
     }
 
     private long readLong(int baseSlot) {

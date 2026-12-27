@@ -1,8 +1,12 @@
 package com.la3ert.singularitycore;
 
 import com.la3ert.singularitycore.matter.MatterGeneratorScreen;
+import com.la3ert.singularitycore.registry.ModDataComponents;
+import com.la3ert.singularitycore.registry.ModItems;
 import com.la3ert.singularitycore.registry.ModMenus;
 
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -21,6 +25,11 @@ public class SingularityCoreClient {
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(
+                ModItems.CONFIGURATION_CARD.get(),
+                ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "configured"),
+                (stack, level, entity, seed) -> stack.has(ModDataComponents.SIDE_CONFIG_CARD.get()) ? 1.0F : 0.0F
+        ));
         SingularityCore.LOGGER.info("Singularity Core client setup complete");
     }
 

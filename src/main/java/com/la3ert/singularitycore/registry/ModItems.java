@@ -8,6 +8,7 @@ import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterItem;
 import com.la3ert.singularitycore.matter.MatterSampleItem;
 import com.la3ert.singularitycore.matter.MatterTier;
+import com.la3ert.singularitycore.sideconfig.ConfigurationCardItem;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -21,6 +22,8 @@ public final class ModItems {
     public static final Map<MatterTier, DeferredItem<MatterSampleItem>> MATTER_SAMPLES = new EnumMap<>(MatterTier.class);
     public static final Map<MatterGeneratorTier, DeferredItem<BlockItem>> MATTER_GENERATOR_ITEMS =
             new EnumMap<>(MatterGeneratorTier.class);
+    public static final DeferredItem<ConfigurationCardItem> CONFIGURATION_CARD =
+            ITEMS.register("configuration_card", () -> new ConfigurationCardItem(new Item.Properties().stacksTo(1)));
 
     static {
         for (MatterTier tier : MatterTier.values()) {

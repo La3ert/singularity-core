@@ -3,6 +3,8 @@ package com.la3ert.singularitycore.matter;
 import java.util.List;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.sideconfig.SideChannel;
+import com.la3ert.singularitycore.sideconfig.SideConfigDrawer;
 import com.la3ert.singularitycore.util.EnergyFormat;
 
 import net.minecraft.ChatFormatting;
@@ -21,12 +23,21 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
     private static final int BAR_W = 52;
     private static final int BAR_H = 12;
 
+    private final SideConfigDrawer sideConfigDrawer;
+
     public MatterGeneratorScreen(MatterGeneratorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 194;
         this.inventoryLabelX = 8;
         this.inventoryLabelY = 102;
+        this.sideConfigDrawer = new SideConfigDrawer(
+                menu::getBlockPos,
+                menu::getFrontFacing,
+                menu::getSideConfig,
+                ch -> ch == SideChannel.ITEM,
+                ch -> ch == SideChannel.ITEM
+        );
     }
 
     @Override
@@ -44,6 +55,8 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
                 guiGraphics.blit(TEXTURE, x + BAR_X, y + BAR_Y, 176, 0, filled, BAR_H);
             }
         }
+
+        sideConfigDrawer.render(guiGraphics, this.font, x + this.imageWidth, y + 6, mouseX, mouseY);
     }
 
     @Override
@@ -102,6 +115,7 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
+        sideConfigDrawer.renderTooltip(guiGraphics, this.font, this.leftPos + this.imageWidth, this.topPos + 6, mouseX, mouseY);
 
         if (isHovering(BAR_X - 1, BAR_Y - 1, BAR_W + 2, BAR_H + 2, mouseX, mouseY)) {
             long progress = menu.getProgressEnergy();
@@ -121,5 +135,21 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
             );
             guiGraphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
         }
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (sideConfigDrawer.mouseClicked(this.leftPos + this.imageWidth, this.topPos + 6, mouseX, mouseY, button)) {
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
+        if (sideConfigDrawer.isMouseOver(guiLeft + this.imageWidth, guiTop + 6, mouseX, mouseY)) {
+            return false;
+        }
+        return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton);
     }
 }

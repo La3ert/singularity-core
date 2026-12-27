@@ -6,8 +6,10 @@ import com.mojang.logging.LogUtils;
 
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterTier;
+import com.la3ert.singularitycore.network.ModNetworking;
 import com.la3ert.singularitycore.registry.ModBlockEntities;
 import com.la3ert.singularitycore.registry.ModBlocks;
+import com.la3ert.singularitycore.registry.ModDataComponents;
 import com.la3ert.singularitycore.registry.ModItems;
 import com.la3ert.singularitycore.registry.ModMenus;
 
@@ -40,6 +42,7 @@ public class SingularityCore {
                         for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
                             output.accept(ModItems.MATTER_GENERATOR_ITEMS.get(tier).get());
                         }
+                        output.accept(ModItems.CONFIGURATION_CARD.get());
                         for (MatterTier tier : MatterTier.values()) {
                             output.accept(ModItems.MATTER_SAMPLES.get(tier).get());
                         }
@@ -52,9 +55,11 @@ public class SingularityCore {
     public SingularityCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(ModNetworking::registerPayloads);
 
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
@@ -71,12 +76,12 @@ public class SingularityCore {
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.MATTER_GENERATOR.get(),
-                (be, side) -> be.getEnergyStorage()
+                (be, side) -> be.getEnergyStorageForSide(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.MATTER_GENERATOR.get(),
-                (be, side) -> be.getAutomationOutputHandler()
+                (be, side) -> be.getItemHandlerForSide(side)
         );
     }
 }
