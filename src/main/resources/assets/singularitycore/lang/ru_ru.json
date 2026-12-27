@@ -1,0 +1,7 @@
+{
+  "itemGroup.singularitycore": "Singularity Core",
+  "singularitycore.configuration.title": "Настройки Singularity Core",
+  "singularitycore.configuration.section.singularitycore.common.toml": "Общие настройки",
+  "singularitycore.configuration.section.singularitycore.common.toml.title": "Общие настройки",
+  "singularitycore.configuration.solarAggregatorEarthEfficiency": "Эффективность Солнечного Агрегатора на Земле"
+}
