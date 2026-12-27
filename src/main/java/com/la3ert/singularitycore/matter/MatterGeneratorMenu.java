@@ -54,7 +54,7 @@ public class MatterGeneratorMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 int index = row * 3 + col;
-                this.addSlot(new SlotItemHandler(blockEntity.getOutputHandler(), index, 112 + col * 18, 30 + row * 18) {
+                this.addSlot(new SlotItemHandler(blockEntity.getOutputHandler(), index, 112 + col * 18, 36 + row * 18) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return false;
@@ -66,13 +66,13 @@ public class MatterGeneratorMenu extends AbstractContainerMenu {
         // Player inventory (9x3)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 100 + row * 18));
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 113 + row * 18));
             }
         }
 
         // Hotbar (9x1)
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 158));
+            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 171));
         }
 
         this.addDataSlots(data);

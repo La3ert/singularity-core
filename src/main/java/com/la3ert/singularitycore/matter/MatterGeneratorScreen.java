@@ -24,9 +24,9 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
     public MatterGeneratorScreen(MatterGeneratorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 182;
+        this.imageHeight = 194;
         this.inventoryLabelX = 8;
-        this.inventoryLabelY = 89;
+        this.inventoryLabelY = 102;
     }
 
     @Override
@@ -50,14 +50,9 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         MatterGeneratorTier genTier = menu.getGeneratorTier();
 
-        // Top dark header display: title on left, FE/t cap on right
+        // Top dark header display: title only
         String shortTitle = this.title.getString();
         guiGraphics.drawString(this.font, shortTitle, 11, 11, genTier.getColor(), false);
-
-        long maxCap = genTier.getMaxFePerTick();
-        String capStr = maxCap == Long.MAX_VALUE ? "∞/t" : EnergyFormat.formatRate(maxCap);
-        int capW = this.font.width(capStr);
-        guiGraphics.drawString(this.font, capStr, 164 - capW, 11, 0x94A3B8, false);
 
         // Middle-left dark readout: progress or status warning
         int status = menu.getStatus();
@@ -97,8 +92,7 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
             speedLine = "—";
         }
         guiGraphics.drawString(this.font, rateLine, 11, 71, fePerTick > 0L ? 0x38BDF8 : 0x64748B, false);
-        int speedW = this.font.width(speedLine);
-        guiGraphics.drawString(this.font, speedLine, 102 - speedW, 71, fePerTick > 0L ? 0x34D399 : 0x64748B, false);
+        guiGraphics.drawString(this.font, speedLine, 11, 83, fePerTick > 0L ? 0x34D399 : 0x64748B, false);
 
         // Player inventory label
         guiGraphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x334155, false);
