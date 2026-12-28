@@ -4,6 +4,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.galvanic.MetalOxideItem;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterItem;
 import com.la3ert.singularitycore.matter.MatterSampleItem;
@@ -34,6 +35,18 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem("electric_furnace", ModBlocks.ELECTRIC_FURNACE);
     public static final DeferredItem<BlockItem> ALLOY_SMELTER_ITEM =
             ITEMS.registerSimpleBlockItem("alloy_smelter", ModBlocks.ALLOY_SMELTER);
+    public static final DeferredItem<BlockItem> GALVANIC_CELL_ITEM =
+            ITEMS.registerSimpleBlockItem("galvanic_cell", ModBlocks.GALVANIC_CELL);
+    public static final DeferredItem<MetalOxideItem> IRON_OXIDE =
+            ITEMS.register("iron_oxide", () -> new MetalOxideItem("Fe₂O₃", 0xEA580C, new Item.Properties()));
+    public static final DeferredItem<MetalOxideItem> COPPER_OXIDE =
+            ITEMS.register("copper_oxide", () -> new MetalOxideItem("CuO", 0x14B8A6, new Item.Properties()));
+    public static final DeferredItem<MetalOxideItem> TIN_OXIDE =
+            ITEMS.register("tin_oxide", () -> new MetalOxideItem("SnO₂", 0xCBD5E1, new Item.Properties()));
+    public static final DeferredItem<MetalOxideItem> LEAD_OXIDE =
+            ITEMS.register("lead_oxide", () -> new MetalOxideItem("PbO", 0xEAB308, new Item.Properties()));
+    public static final DeferredItem<MetalOxideItem> OSMIUM_OXIDE =
+            ITEMS.register("osmium_oxide", () -> new MetalOxideItem("OsO₂", 0x7DD3FC, new Item.Properties()));
     public static final Map<UpgradeTier, DeferredItem<UpgradeItem>> SPEED_UPGRADES = new EnumMap<>(UpgradeTier.class);
     public static final Map<UpgradeTier, DeferredItem<UpgradeItem>> PARALLEL_UPGRADES = new EnumMap<>(UpgradeTier.class);
     public static final DeferredItem<ConfigurationCardItem> CONFIGURATION_CARD =

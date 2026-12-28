@@ -1,6 +1,7 @@
 package com.la3ert.singularitycore.registry;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.galvanic.GalvanicCellBlockEntity;
 import com.la3ert.singularitycore.machine.AlloySmelterBlockEntity;
 import com.la3ert.singularitycore.machine.ElectricFurnaceBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlockEntity;
@@ -56,6 +57,12 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("alloy_smelter", () -> BlockEntityType.Builder.of(
                     AlloySmelterBlockEntity::new,
                     ModBlocks.ALLOY_SMELTER.get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GalvanicCellBlockEntity>> GALVANIC_CELL =
+            BLOCK_ENTITIES.register("galvanic_cell", () -> BlockEntityType.Builder.of(
+                    GalvanicCellBlockEntity::new,
+                    ModBlocks.GALVANIC_CELL.get()
             ).build(null));
 
     private ModBlockEntities() {}

@@ -1,5 +1,6 @@
 package com.la3ert.singularitycore;
 
+import com.la3ert.singularitycore.galvanic.GalvanicCellScreen;
 import com.la3ert.singularitycore.machine.ProcessingMachineScreen;
 import com.la3ert.singularitycore.matter.MatterGeneratorScreen;
 import com.la3ert.singularitycore.registry.ModDataComponents;
@@ -42,5 +43,6 @@ public class SingularityCoreClient {
         event.register(ModMenus.SOLAR_AGGREGATOR.get(), SolarAggregatorScreen::new);
         event.register(ModMenus.ELECTRIC_FURNACE.get(), ProcessingMachineScreen::new);
         event.register(ModMenus.ALLOY_SMELTER.get(), ProcessingMachineScreen::new);
+        event.register(ModMenus.GALVANIC_CELL.get(), GalvanicCellScreen::new);
     }
 }

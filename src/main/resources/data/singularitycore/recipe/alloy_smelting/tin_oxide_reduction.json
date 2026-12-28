@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "singularitycore:alloy_smelting",
+  "ingredients": [
+    {
+      "item": "singularitycore:tin_oxide",
+      "count": 1
+    },
+    {
+      "tag": "minecraft:coals",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:ingot_tin",
+    "count": 1
+  },
+  "energy": 4000,
+  "time": 100
+}

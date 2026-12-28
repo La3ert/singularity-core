@@ -4,6 +4,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.galvanic.GalvanicCellBlock;
 import com.la3ert.singularitycore.machine.AbstractProcessingMachineBlock;
 import com.la3ert.singularitycore.machine.AlloySmelterBlock;
 import com.la3ert.singularitycore.machine.ElectricFurnaceBlock;
@@ -57,6 +58,17 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.METAL)
                             .lightLevel(state -> state.getValue(AbstractProcessingMachineBlock.ACTIVE) ? 8 : 0)
+            )
+    );
+    public static final DeferredBlock<GalvanicCellBlock> GALVANIC_CELL = BLOCKS.register(
+            "galvanic_cell",
+            () -> new GalvanicCellBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.0f, 5.0f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> state.getValue(GalvanicCellBlock.ACTIVE) ? 6 : 0)
             )
     );
 

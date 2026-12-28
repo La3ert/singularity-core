@@ -1,0 +1,19 @@
+{
+  "type": "singularitycore:alloy_smelting",
+  "ingredients": [
+    {
+      "item": "singularitycore:copper_oxide",
+      "count": 1
+    },
+    {
+      "tag": "minecraft:coals",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:copper_ingot",
+    "count": 1
+  },
+  "energy": 4000,
+  "time": 100
+}

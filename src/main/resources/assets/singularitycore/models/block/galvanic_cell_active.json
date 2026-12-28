@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "singularitycore:block/galvanic_cell_top",
+    "bottom": "singularitycore:block/galvanic_cell_bottom",
+    "side": "singularitycore:block/galvanic_cell_side",
+    "front": "singularitycore:block/galvanic_cell_front_active"
+  }
+}

@@ -40,6 +40,10 @@ public class Config {
 
     public static final ModConfigSpec.LongValue ELECTRIC_FURNACE_BASE_ENERGY;
     public static final ModConfigSpec.IntValue ELECTRIC_FURNACE_BASE_TICKS;
+    public static final ModConfigSpec.DoubleValue GALVANIC_POWER_SCALE;
+    public static final ModConfigSpec.DoubleValue GALVANIC_FARADAY_CHARGE_BASE;
+    public static final ModConfigSpec.LongValue GALVANIC_ENERGY_CAPACITY;
+    public static final ModConfigSpec.IntValue GALVANIC_WATER_CAPACITY_MB;
     public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T1;
     public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T2;
     public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T3;
@@ -116,6 +120,21 @@ public class Config {
         ELECTRIC_FURNACE_BASE_TICKS = BUILDER
                 .comment("Base smelting time in Electric Furnace (ticks; 200 = 10s).")
                 .defineInRange("electricFurnaceBaseTicks", 200, 1, 72_000);
+        BUILDER.pop();
+
+        BUILDER.push("galvanic_cell");
+        GALVANIC_POWER_SCALE = BUILDER
+                .comment("Multiplier converting electrochemical watts (E^2 / R) into FE/t.")
+                .defineInRange("powerScale", 100.0, 1.0, 10_000.0);
+        GALVANIC_FARADAY_CHARGE_BASE = BUILDER
+                .comment("Base Faraday charge (A*ticks) for 1 Iron ingot; other metals scale by real (z / molarMass).")
+                .defineInRange("faradayChargeBase", 1_200.0, 10.0, 1_000_000.0);
+        GALVANIC_ENERGY_CAPACITY = BUILDER
+                .comment("Internal energy buffer capacity of the Galvanic Cell (FE).")
+                .defineInRange("energyCapacity", 200_000L, 1_000L, Long.MAX_VALUE);
+        GALVANIC_WATER_CAPACITY_MB = BUILDER
+                .comment("Internal water tank capacity of the Galvanic Cell (mB).")
+                .defineInRange("waterCapacityMb", 8_000, 1_000, 64_000);
         BUILDER.pop();
 
         BUILDER.push("speed_upgrades");

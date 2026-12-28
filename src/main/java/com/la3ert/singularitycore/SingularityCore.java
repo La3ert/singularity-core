@@ -21,6 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -42,6 +43,7 @@ public class SingularityCore {
                     .title(Component.translatable("itemGroup." + MOD_ID))
                     .icon(() -> ModItems.MATTER.get(MatterTier.T8).get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
+                        output.accept(ModItems.GALVANIC_CELL_ITEM.get());
                         output.accept(ModItems.ELECTRIC_FURNACE_ITEM.get());
                         output.accept(ModItems.ALLOY_SMELTER_ITEM.get());
                         for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
@@ -63,6 +65,13 @@ public class SingularityCore {
                         }
                         for (MatterTier tier : MatterTier.values()) {
                             output.accept(ModItems.MATTER.get(tier).get());
+                        }
+                        output.accept(ModItems.IRON_OXIDE.get());
+                        output.accept(ModItems.COPPER_OXIDE.get());
+                        if (ModList.get().isLoaded("mekanism")) {
+                            output.accept(ModItems.TIN_OXIDE.get());
+                            output.accept(ModItems.LEAD_OXIDE.get());
+                            output.accept(ModItems.OSMIUM_OXIDE.get());
                         }
                     })
                     .build());
@@ -134,6 +143,21 @@ public class SingularityCore {
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.ALLOY_SMELTER.get(),
                 (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.GALVANIC_CELL.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.GALVANIC_CELL.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.GALVANIC_CELL.get(),
+                (be, side) -> be.getFluidHandlerForSide(side)
         );
     }
 }
