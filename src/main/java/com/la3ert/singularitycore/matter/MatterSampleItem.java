@@ -29,6 +29,10 @@ public class MatterSampleItem extends Item {
         tooltip.add(Component.translatable("tooltip.singularitycore.matter_cost",
                 EnergyFormat.formatFe(tier.getEnergyCost()))
                 .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.singularitycore.sample_catalyst",
+                tier.getCatalystItem().getDescription(),
+                MatterTier.getCatalystDiscountPercent())
+                .withStyle(ChatFormatting.GOLD));
         MatterGeneratorTier req = tier.getRequiredGeneratorTier();
         tooltip.add(Component.translatable("tooltip.singularitycore.sample_min_generator",
                 Component.translatable("block.singularitycore." + req.getBlockId())

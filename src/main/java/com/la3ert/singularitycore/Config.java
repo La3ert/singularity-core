@@ -16,6 +16,7 @@ public class Config {
     public static final ModConfigSpec.LongValue GEN_MAX_FE_BASIC;
     public static final ModConfigSpec.LongValue GEN_MAX_FE_ADVANCED;
     public static final ModConfigSpec.LongValue GEN_MAX_FE_DRACONIC;
+    public static final ModConfigSpec.DoubleValue MATTER_CATALYST_ENERGY_MULTIPLIER;
 
     public static final ModConfigSpec.LongValue MATTER_COST_T1;
     public static final ModConfigSpec.LongValue MATTER_COST_T2;
@@ -59,6 +60,9 @@ public class Config {
         GEN_MAX_FE_DRACONIC = BUILDER
                 .comment("Maximum FE/t accepted by Draconic Matter Generator (T1-T6 samples).")
                 .defineInRange("draconicMaxFePerTick", 100_000_000L, 1L, Long.MAX_VALUE);
+        MATTER_CATALYST_ENERGY_MULTIPLIER = BUILDER
+                .comment("Energy cost multiplier when the matching catalyst (Cobblestone for T1, Matter T(n-1) for T2-T8) is present (0.5 = 50% discount).")
+                .defineInRange("catalystEnergyMultiplier", 0.5, 0.05, 1.0);
         BUILDER.pop();
 
         BUILDER.push("matter_costs");

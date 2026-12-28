@@ -1,6 +1,12 @@
 package com.la3ert.singularitycore.matter;
 
 import com.la3ert.singularitycore.Config;
+import com.la3ert.singularitycore.registry.ModItems;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 public enum MatterTier {
     T1(1, "t1", 50_000L, 0xCBD5E1),
@@ -46,6 +52,34 @@ public enum MatterTier {
 
     public long getEnergyCost() {
         return Config.getMatterCost(this);
+    }
+
+    @Nullable
+    public MatterTier getPreviousTier() {
+        return tier > 1 ? byTier(tier - 1) : null;
+    }
+
+    public Item getCatalystItem() {
+        MatterTier prev = getPreviousTier();
+        return prev == null ? Items.COBBLESTONE : ModItems.MATTER.get(prev).get();
+    }
+
+    public boolean isCatalyst(ItemStack stack) {
+        return !stack.isEmpty() && stack.is(getCatalystItem());
+    }
+
+    public static boolean isAnyCatalyst(ItemStack stack) {
+        return !stack.isEmpty()
+                && (stack.is(Items.COBBLESTONE) || (stack.getItem() instanceof MatterItem mi && mi.getTier() != T8));
+    }
+
+    public long getBoostedEnergyCost() {
+        return Math.max(1L, Math.round(getEnergyCost() * Config.MATTER_CATALYST_ENERGY_MULTIPLIER.getAsDouble()));
+    }
+
+    public static int getCatalystDiscountPercent() {
+        return (int) Math.max(0L, Math.min(99L,
+                Math.round((1.0 - Config.MATTER_CATALYST_ENERGY_MULTIPLIER.getAsDouble()) * 100.0)));
     }
 
     public int getColor() {

@@ -45,7 +45,7 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
     public static final int STATUS_WAITING_ENERGY = 3;
     public static final int STATUS_ACTIVE = 4;
 
-    public static final int DATA_COUNT = 16;
+    public static final int DATA_COUNT = 17;
     public static final int OUTPUT_SLOTS = 9;
     private static final int MAX_OUTPUT_PER_TICK = OUTPUT_SLOTS * 64;
     private static final List<SideMode> ALLOWED_ITEM_MODES =
@@ -80,6 +80,18 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
                 progressEnergy = 0L;
                 lastSampleTier = currentTier;
             }
+            setChanged();
+        }
+    };
+
+    private final ItemStackHandler catalystHandler = new ItemStackHandler(1) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return isValidCatalystForCurrentSample(stack);
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
             setChanged();
         }
     };
@@ -129,21 +141,23 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         }
     };
 
-    // External automation on INPUT sides can only insert Matter Samples (cannot extract sample or touch outputs).
+    // External automation on INPUT sides: slot 0 = insert-only catalyst, slot 1 = insert-only sample.
     private final IItemHandler inputItemHandler = new IItemHandler() {
         @Override
         public int getSlots() {
-            return 1;
+            return 2;
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return sampleHandler.getStackInSlot(slot);
+            return slot == 0 ? catalystHandler.getStackInSlot(0) : sampleHandler.getStackInSlot(0);
         }
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return sampleHandler.insertItem(0, stack, simulate);
+            return slot == 0
+                    ? catalystHandler.insertItem(0, stack, simulate)
+                    : sampleHandler.insertItem(0, stack, simulate);
         }
 
         @Override
@@ -153,45 +167,71 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
 
         @Override
         public int getSlotLimit(int slot) {
-            return sampleHandler.getSlotLimit(0);
+            return slot == 0 ? catalystHandler.getSlotLimit(0) : sampleHandler.getSlotLimit(0);
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return sampleHandler.isItemValid(0, stack);
+            return slot == 0
+                    ? catalystHandler.isItemValid(0, stack)
+                    : sampleHandler.isItemValid(0, stack);
         }
     };
 
-    // External automation on INPUT_OUTPUT sides: slot 0 = insert-only sample, slots 1..9 = extract-only output.
+    // External automation on INPUT_OUTPUT sides: slot 0 = catalyst, slot 1 = sample (both insert-only), slots 2..10 = output (extract-only).
     private final IItemHandler combinedItemHandler = new IItemHandler() {
         @Override
         public int getSlots() {
-            return 1 + outputHandler.getSlots();
+            return 2 + outputHandler.getSlots();
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return slot == 0 ? sampleHandler.getStackInSlot(0) : outputHandler.getStackInSlot(slot - 1);
+            if (slot == 0) {
+                return catalystHandler.getStackInSlot(0);
+            }
+            if (slot == 1) {
+                return sampleHandler.getStackInSlot(0);
+            }
+            return outputHandler.getStackInSlot(slot - 2);
         }
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot == 0 ? sampleHandler.insertItem(0, stack, simulate) : stack;
+            if (slot == 0) {
+                return catalystHandler.insertItem(0, stack, simulate);
+            }
+            if (slot == 1) {
+                return sampleHandler.insertItem(0, stack, simulate);
+            }
+            return stack;
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot == 0 ? ItemStack.EMPTY : outputHandler.extractItem(slot - 1, amount, simulate);
+            return slot < 2 ? ItemStack.EMPTY : outputHandler.extractItem(slot - 2, amount, simulate);
         }
 
         @Override
         public int getSlotLimit(int slot) {
-            return slot == 0 ? sampleHandler.getSlotLimit(0) : outputHandler.getSlotLimit(slot - 1);
+            if (slot == 0) {
+                return catalystHandler.getSlotLimit(0);
+            }
+            if (slot == 1) {
+                return sampleHandler.getSlotLimit(0);
+            }
+            return outputHandler.getSlotLimit(slot - 2);
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot == 0 && sampleHandler.isItemValid(0, stack);
+            if (slot == 0) {
+                return catalystHandler.isItemValid(0, stack);
+            }
+            if (slot == 1) {
+                return sampleHandler.isItemValid(0, stack);
+            }
+            return false;
         }
     };
 
@@ -231,6 +271,9 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
             if (index == 15) {
                 return (sideConfig.pack() >>> 16) & 0xFFFF;
             }
+            if (index == 16) {
+                return hasMatchingCatalyst() ? 1 : 0;
+            }
             return 0;
         }
 
@@ -264,6 +307,10 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
 
     public ItemStackHandler getSampleHandler() {
         return sampleHandler;
+    }
+
+    public ItemStackHandler getCatalystHandler() {
+        return catalystHandler;
     }
 
     public ItemStackHandler getOutputHandler() {
@@ -368,9 +415,22 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         return null;
     }
 
+    public boolean isValidCatalystForCurrentSample(ItemStack stack) {
+        MatterTier sample = getSampleTier();
+        return sample != null ? sample.isCatalyst(stack) : MatterTier.isAnyCatalyst(stack);
+    }
+
+    public boolean hasMatchingCatalyst() {
+        MatterTier sample = getSampleTier();
+        return sample != null && sample.isCatalyst(catalystHandler.getStackInSlot(0));
+    }
+
     public long getRequiredEnergy() {
         MatterTier sample = getSampleTier();
-        return sample != null ? sample.getEnergyCost() : 0L;
+        if (sample == null) {
+            return 0L;
+        }
+        return hasMatchingCatalyst() ? sample.getBoostedEnergyCost() : sample.getEnergyCost();
     }
 
     private long getBridgeMaxEnergy() {
@@ -425,11 +485,14 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         long received = be.energyStorage.consumeReceivedThisTick();
         be.lastFePerTick = received;
 
-        // Auto-pull sample from configured INPUT / INPUT_OUTPUT sides when empty.
-        if (be.sideConfig.isItemAutoInput()
-                && be.sampleHandler.getStackInSlot(0).isEmpty()
-                && (level.getGameTime() % 5L == 0L)) {
-            be.pullSampleInput(level, pos);
+        // Auto-pull sample and catalyst from configured INPUT / INPUT_OUTPUT sides.
+        if (be.sideConfig.isItemAutoInput() && (level.getGameTime() % 2L == 0L)) {
+            boolean needSample = be.sampleHandler.getStackInSlot(0).isEmpty();
+            ItemStack cat = be.catalystHandler.getStackInSlot(0);
+            boolean needCatalyst = cat.getCount() < be.catalystHandler.getSlotLimit(0);
+            if (needSample || needCatalyst) {
+                be.pullInputs(level, pos);
+            }
         }
 
         // Auto-push first so a fast ME Interface / chest frees slots before synthesis.
@@ -446,9 +509,9 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         } else if (!be.tier.supports(sample)) {
             newStatus = STATUS_TIER_TOO_HIGH;
         } else {
-            long cost = sample.getEnergyCost();
+            long cost = be.getRequiredEnergy();
             if (cost > 0L && be.progressEnergy >= cost) {
-                int inserted = be.tryProduce(sample, cost);
+                int inserted = be.tryProduce(sample);
                 if (inserted > 0) {
                     produced = true;
                     // Push newly produced items immediately for zero-latency throughput.
@@ -474,12 +537,62 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         }
     }
 
-    private int tryProduce(MatterTier matterTier, long cost) {
-        long affordable = progressEnergy / cost;
-        int toProduce = (int) Math.min(affordable, MAX_OUTPUT_PER_TICK);
-        if (toProduce <= 0) {
-            return 0;
+    private int tryProduce(MatterTier matterTier) {
+        long baseCost = matterTier.getEnergyCost();
+        long boostedCost = matterTier.getBoostedEnergyCost();
+        int totalInserted = 0;
+        boolean outputFull = false;
+
+        // Phase 1: boosted synthesis while matching catalyst and boosted energy are available.
+        while (hasMatchingCatalyst()
+                && boostedCost > 0L
+                && progressEnergy >= boostedCost
+                && totalInserted < MAX_OUTPUT_PER_TICK) {
+            ItemStack catalyst = catalystHandler.getStackInSlot(0);
+            int catalystAvail = catalyst.getCount();
+            long affordable = progressEnergy / boostedCost;
+            int want = (int) Math.min(Math.min(affordable, catalystAvail), MAX_OUTPUT_PER_TICK - totalInserted);
+            if (want <= 0) {
+                break;
+            }
+            int insertedBoosted = insertProduced(matterTier, want);
+            if (insertedBoosted > 0) {
+                ItemStack updatedCatalyst = catalyst.copy();
+                updatedCatalyst.shrink(insertedBoosted);
+                catalystHandler.setStackInSlot(0, updatedCatalyst);
+                progressEnergy = Math.max(0L, progressEnergy - (long) insertedBoosted * boostedCost);
+                totalInserted += insertedBoosted;
+            }
+            if (insertedBoosted < want) {
+                outputFull = true;
+                break;
+            }
         }
+
+        // Phase 2: fallback unboosted synthesis when no matching catalyst remains.
+        if (!outputFull
+                && !hasMatchingCatalyst()
+                && baseCost > 0L
+                && progressEnergy >= baseCost
+                && totalInserted < MAX_OUTPUT_PER_TICK) {
+            long affordable = progressEnergy / baseCost;
+            int want = (int) Math.min(affordable, MAX_OUTPUT_PER_TICK - totalInserted);
+            if (want > 0) {
+                int insertedNormal = insertProduced(matterTier, want);
+                if (insertedNormal > 0) {
+                    progressEnergy = Math.max(0L, progressEnergy - (long) insertedNormal * baseCost);
+                    totalInserted += insertedNormal;
+                }
+            }
+        }
+
+        if (totalInserted > 0) {
+            setChanged();
+        }
+        return totalInserted;
+    }
+
+    private int insertProduced(MatterTier matterTier, int toProduce) {
         Item item = ModItems.MATTER.get(matterTier).get();
         int remaining = toProduce;
         int totalInserted = 0;
@@ -494,14 +607,6 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
             }
             totalInserted += inserted;
             remaining -= inserted;
-        }
-
-        if (totalInserted > 0) {
-            progressEnergy -= (long) totalInserted * cost;
-            if (progressEnergy < 0L) {
-                progressEnergy = 0L;
-            }
-            setChanged();
         }
         return totalInserted;
     }
@@ -540,7 +645,7 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         return remaining;
     }
 
-    private void pullSampleInput(Level level, BlockPos pos) {
+    private void pullInputs(Level level, BlockPos pos) {
         Direction facing = getFrontFacing();
         for (RelativeSide rel : RelativeSide.values()) {
             if (!sideConfig.getItemMode(rel).allowsInput()) {
@@ -551,20 +656,47 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
             if (source == null) {
                 continue;
             }
-            for (int slot = 0; slot < source.getSlots(); slot++) {
-                ItemStack candidate = source.getStackInSlot(slot);
-                if (candidate.isEmpty() || !sampleHandler.isItemValid(0, candidate)) {
-                    continue;
+            // Pull sample first if empty so catalyst matching uses the newly inserted sample tier.
+            if (sampleHandler.getStackInSlot(0).isEmpty()) {
+                for (int slot = 0; slot < source.getSlots(); slot++) {
+                    ItemStack candidate = source.getStackInSlot(slot);
+                    if (candidate.isEmpty() || !sampleHandler.isItemValid(0, candidate)) {
+                        continue;
+                    }
+                    ItemStack simulated = source.extractItem(slot, 1, true);
+                    if (simulated.isEmpty()) {
+                        continue;
+                    }
+                    if (sampleHandler.insertItem(0, simulated, true).isEmpty()) {
+                        ItemStack extracted = source.extractItem(slot, 1, false);
+                        if (!extracted.isEmpty()) {
+                            sampleHandler.insertItem(0, extracted, false);
+                            break;
+                        }
+                    }
                 }
-                ItemStack simulated = source.extractItem(slot, 1, true);
-                if (simulated.isEmpty()) {
-                    continue;
-                }
-                if (sampleHandler.insertItem(0, simulated, true).isEmpty()) {
-                    ItemStack extracted = source.extractItem(slot, 1, false);
-                    if (!extracted.isEmpty()) {
-                        sampleHandler.insertItem(0, extracted, false);
-                        return;
+            }
+            // Pull matching catalyst up to available slot space.
+            ItemStack currentCat = catalystHandler.getStackInSlot(0);
+            int room = catalystHandler.getSlotLimit(0) - currentCat.getCount();
+            if (room > 0) {
+                for (int slot = 0; slot < source.getSlots() && room > 0; slot++) {
+                    ItemStack candidate = source.getStackInSlot(slot);
+                    if (candidate.isEmpty() || !catalystHandler.isItemValid(0, candidate)) {
+                        continue;
+                    }
+                    ItemStack simulated = source.extractItem(slot, room, true);
+                    if (simulated.isEmpty()) {
+                        continue;
+                    }
+                    ItemStack simLeftover = catalystHandler.insertItem(0, simulated, true);
+                    int fit = simulated.getCount() - simLeftover.getCount();
+                    if (fit > 0) {
+                        ItemStack extracted = source.extractItem(slot, fit, false);
+                        if (!extracted.isEmpty()) {
+                            ItemStack actualLeftover = catalystHandler.insertItem(0, extracted, false);
+                            room -= (extracted.getCount() - actualLeftover.getCount());
+                        }
                     }
                 }
             }
@@ -605,6 +737,10 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         if (!sample.isEmpty()) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), sample);
         }
+        ItemStack catalyst = catalystHandler.getStackInSlot(0);
+        if (!catalyst.isEmpty()) {
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), catalyst);
+        }
         for (int i = 0; i < outputHandler.getSlots(); i++) {
             ItemStack stack = outputHandler.getStackInSlot(i);
             if (!stack.isEmpty()) {
@@ -617,6 +753,7 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Sample", sampleHandler.serializeNBT(registries));
+        tag.put("Catalyst", catalystHandler.serializeNBT(registries));
         tag.put("Output", outputHandler.serializeNBT(registries));
         tag.putLong("ProgressEnergy", progressEnergy);
         tag.putInt("LastSampleTier", lastSampleTier);
@@ -628,6 +765,9 @@ public class MatterGeneratorBlockEntity extends BlockEntity implements MenuProvi
         super.loadAdditional(tag, registries);
         if (tag.contains("Sample")) {
             sampleHandler.deserializeNBT(registries, tag.getCompound("Sample"));
+        }
+        if (tag.contains("Catalyst")) {
+            catalystHandler.deserializeNBT(registries, tag.getCompound("Catalyst"));
         }
         if (tag.contains("Output")) {
             outputHandler.deserializeNBT(registries, tag.getCompound("Output"));

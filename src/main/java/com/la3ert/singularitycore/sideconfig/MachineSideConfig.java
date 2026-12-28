@@ -37,6 +37,7 @@ public class MachineSideConfig {
 
     public static MachineSideConfig matterGeneratorDefault() {
         MachineSideConfig config = new MachineSideConfig();
+        config.setMode(SideChannel.ITEM, RelativeSide.LEFT, SideMode.INPUT);
         config.setMode(SideChannel.ITEM, RelativeSide.BACK, SideMode.OUTPUT);
         for (RelativeSide side : RelativeSide.values()) {
             config.setMode(SideChannel.ENERGY, side, SideMode.INPUT);

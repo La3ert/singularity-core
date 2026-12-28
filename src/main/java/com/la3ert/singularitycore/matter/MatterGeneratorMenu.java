@@ -16,13 +16,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 public class MatterGeneratorMenu extends AbstractContainerMenu {
     private static final int SAMPLE_SLOT = 0;
-    private static final int OUTPUT_START = 1;
-    private static final int OUTPUT_END = 10;
-    private static final int PLAYER_INV_START = 10;
-    private static final int PLAYER_INV_END = 46;
+    private static final int CATALYST_SLOT = 1;
+    private static final int OUTPUT_START = 2;
+    private static final int OUTPUT_END = 11;
+    private static final int PLAYER_INV_START = 11;
+    private static final int HOTBAR_START = 38;
+    private static final int PLAYER_INV_END = 47;
 
     private final MatterGeneratorBlockEntity blockEntity;
     private final MatterGeneratorTier generatorTier;
@@ -45,14 +48,22 @@ public class MatterGeneratorMenu extends AbstractContainerMenu {
         this.data = data;
 
         // Slot 0: non-consumed Matter Sample
-        this.addSlot(new SlotItemHandler(blockEntity.getSampleHandler(), 0, 26, 48) {
+        this.addSlot(new SlotItemHandler(blockEntity.getSampleHandler(), 0, 10, 48) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof MatterSampleItem;
             }
         });
 
-        // Slots 1..9: 3x3 Output grid (extract-only)
+        // Slot 1: optional catalyst (Cobblestone for T1, Matter T(n-1) for T2-T8)
+        this.addSlot(new SlotItemHandler(blockEntity.getCatalystHandler(), 0, 31, 48) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return blockEntity.isValidCatalystForCurrentSample(stack);
+            }
+        });
+
+        // Slots 2..10: 3x3 Output grid (extract-only)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 int index = row * 3 + col;
@@ -112,6 +123,19 @@ public class MatterGeneratorMenu extends AbstractContainerMenu {
         return data.get(13);
     }
 
+    public boolean isCatalystActive() {
+        return data.get(16) != 0;
+    }
+
+    @Nullable
+    public MatterTier getSampleMatterTier() {
+        return MatterTier.byTier(getSampleTier());
+    }
+
+    public ItemStack getCatalystStack() {
+        return this.slots.get(CATALYST_SLOT).getItem();
+    }
+
     public BlockPos getBlockPos() {
         return blockEntity.getBlockPos();
     }
@@ -158,7 +182,7 @@ public class MatterGeneratorMenu extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(stack, copy);
-            } else if (index == SAMPLE_SLOT) {
+            } else if (index == SAMPLE_SLOT || index == CATALYST_SLOT) {
                 if (!this.moveItemStackTo(stack, PLAYER_INV_START, PLAYER_INV_END, false)) {
                     return ItemStack.EMPTY;
                 }
@@ -166,12 +190,16 @@ public class MatterGeneratorMenu extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(stack, SAMPLE_SLOT, SAMPLE_SLOT + 1, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (index >= PLAYER_INV_START && index < 37) {
-                if (!this.moveItemStackTo(stack, 37, PLAYER_INV_END, false)) {
+            } else if (blockEntity.isValidCatalystForCurrentSample(stack)) {
+                if (!this.moveItemStackTo(stack, CATALYST_SLOT, CATALYST_SLOT + 1, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (index >= 37 && index < PLAYER_INV_END) {
-                if (!this.moveItemStackTo(stack, PLAYER_INV_START, 37, false)) {
+            } else if (index >= PLAYER_INV_START && index < HOTBAR_START) {
+                if (!this.moveItemStackTo(stack, HOTBAR_START, PLAYER_INV_END, false)) {
+                    return ItemStack.EMPTY;
+                }
+            } else if (index >= HOTBAR_START && index < PLAYER_INV_END) {
+                if (!this.moveItemStackTo(stack, PLAYER_INV_START, HOTBAR_START, false)) {
                     return ItemStack.EMPTY;
                 }
             }
