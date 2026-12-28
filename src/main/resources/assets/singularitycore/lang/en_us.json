@@ -16,6 +16,8 @@
   "block.singularitycore.solar_panel_t8": "Solar Panel (T8)",
   "block.singularitycore.electric_furnace": "Electric Furnace",
   "block.singularitycore.alloy_smelter": "Alloy Smelter",
+  "block.singularitycore.singularity_synthesizer": "Singularity Synthesizer",
+  "block.singularitycore.singularity_alloy_smelter": "Singularity Alloy Smelter",
   "block.singularitycore.industrial_press": "Industrial Press",
   "block.singularitycore.galvanic_cell": "Galvanic Cell",
 
@@ -27,6 +29,29 @@
   "item.singularitycore.matter_t6": "Antimatter (T6)",
   "item.singularitycore.matter_t7": "Chaotic Matter (T7)",
   "item.singularitycore.matter_t8": "Singular Matter (T8)",
+
+  "item.singularitycore.matter_alloy_t1": "Stone Matter Alloy (T1)",
+  "item.singularitycore.matter_alloy_t2": "Industrial Matter Alloy (T2)",
+  "item.singularitycore.matter_alloy_t3": "Flux Matter Alloy (T3)",
+  "item.singularitycore.matter_alloy_t4": "Isotopic Matter Alloy (T4)",
+  "item.singularitycore.matter_alloy_t5": "Wyvern Matter Alloy (T5)",
+  "item.singularitycore.matter_alloy_t6": "Antimatter Alloy (T6)",
+  "item.singularitycore.matter_alloy_t7": "Chaotic Matter Alloy (T7)",
+  "item.singularitycore.matter_alloy_t8": "Singular Matter Alloy (T8)",
+
+  "item.singularitycore.matter_singularity_t1": "Stone Matter Singularity (T1)",
+  "item.singularitycore.matter_singularity_t2": "Industrial Matter Singularity (T2)",
+  "item.singularitycore.matter_singularity_t3": "Flux Matter Singularity (T3)",
+  "item.singularitycore.matter_singularity_t4": "Isotopic Matter Singularity (T4)",
+  "item.singularitycore.matter_singularity_t5": "Wyvern Matter Singularity (T5)",
+  "item.singularitycore.matter_singularity_t6": "Antimatter Singularity (T6)",
+  "item.singularitycore.matter_singularity_t7": "Chaotic Matter Singularity (T7)",
+  "item.singularitycore.matter_singularity_t8": "Omega Matter Singularity (T8)",
+
+  "item.singularitycore.singularity_alloy_t1": "Singularity Alloy Ingot (T1)",
+  "item.singularitycore.singularity_alloy_t2": "Singularity Alloy Ingot (T2)",
+  "item.singularitycore.singularity_alloy_t3": "Singularity Alloy Ingot (T3)",
+  "item.singularitycore.singularity_alloy_t4": "Singularity Alloy Ingot (T4)",
 
   "item.singularitycore.matter_sample_t1": "Matter Sample (T1)",
   "item.singularitycore.matter_sample_t2": "Matter Sample (T2)",
@@ -109,6 +134,8 @@
 
   "tooltip.singularitycore.electric_furnace_desc": "Electric smelting with speed & parallelism",
   "tooltip.singularitycore.alloy_smelter_desc": "Alloys up to 4 ingredients per recipe",
+  "tooltip.singularitycore.singularity_synthesizer_desc": "Compresses Matter into Singularities (64-bit FE)",
+  "tooltip.singularitycore.singularity_alloy_smelter_desc": "Fuses Singularities into alloys (64-bit FE)",
   "tooltip.singularitycore.industrial_press_desc": "Stamps plates & gears using a reusable die",
   "tooltip.singularitycore.press_die_desc": "Industrial Press template",
   "tooltip.singularitycore.press_die_not_consumed": "Not consumed during pressing",

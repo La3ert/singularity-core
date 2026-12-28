@@ -7,6 +7,7 @@ import com.mojang.logging.LogUtils;
 import com.la3ert.singularitycore.compat.AlmostUnifiedCompat;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterTier;
+import com.la3ert.singularitycore.matter.SingularityAlloyTier;
 import com.la3ert.singularitycore.network.ModNetworking;
 import com.la3ert.singularitycore.registry.ModBlockEntities;
 import com.la3ert.singularitycore.registry.ModBlocks;
@@ -47,6 +48,8 @@ public class SingularityCore {
                         output.accept(ModItems.GALVANIC_CELL_ITEM.get());
                         output.accept(ModItems.ELECTRIC_FURNACE_ITEM.get());
                         output.accept(ModItems.ALLOY_SMELTER_ITEM.get());
+                        output.accept(ModItems.SINGULARITY_SYNTHESIZER_ITEM.get());
+                        output.accept(ModItems.SINGULARITY_ALLOY_SMELTER_ITEM.get());
                         output.accept(ModItems.INDUSTRIAL_PRESS_ITEM.get());
                         output.accept(ModItems.PLATE_DIE.get());
                         output.accept(ModItems.GEAR_DIE.get());
@@ -77,6 +80,15 @@ public class SingularityCore {
                         }
                         for (MatterTier tier : MatterTier.values()) {
                             output.accept(ModItems.MATTER.get(tier).get());
+                        }
+                        for (MatterTier tier : MatterTier.values()) {
+                            output.accept(ModItems.MATTER_ALLOYS.get(tier).get());
+                        }
+                        for (MatterTier tier : MatterTier.values()) {
+                            output.accept(ModItems.MATTER_SINGULARITIES.get(tier).get());
+                        }
+                        for (SingularityAlloyTier tier : SingularityAlloyTier.values()) {
+                            output.accept(ModItems.SINGULARITY_ALLOYS.get(tier).get());
                         }
                         output.accept(ModItems.IRON_OXIDE.get());
                         output.accept(ModItems.COPPER_OXIDE.get());
@@ -155,6 +167,26 @@ public class SingularityCore {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.ALLOY_SMELTER.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.SINGULARITY_SYNTHESIZER.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.SINGULARITY_SYNTHESIZER.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.SINGULARITY_ALLOY_SMELTER.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.SINGULARITY_ALLOY_SMELTER.get(),
                 (be, side) -> be.getItemHandlerForSide(side)
         );
         event.registerBlockEntity(

@@ -1,0 +1,19 @@
+{
+  "type": "singularitycore:singularity_alloying",
+  "ingredients": [
+    {
+      "item": "singularitycore:matter_singularity_t1",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "singularitycore:singularity_alloy_t1",
+    "count": 1
+  },
+  "energy": 2000000,
+  "time": 200
+}

@@ -4,6 +4,8 @@ import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.galvanic.GalvanicCellBlockEntity;
 import com.la3ert.singularitycore.machine.AlloySmelterBlockEntity;
 import com.la3ert.singularitycore.machine.ElectricFurnaceBlockEntity;
+import com.la3ert.singularitycore.machine.SingularityAlloySmelterBlockEntity;
+import com.la3ert.singularitycore.machine.SingularitySynthesizerBlockEntity;
 import com.la3ert.singularitycore.machine.IndustrialPressBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
@@ -58,6 +60,18 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("alloy_smelter", () -> BlockEntityType.Builder.of(
                     AlloySmelterBlockEntity::new,
                     ModBlocks.ALLOY_SMELTER.get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SingularitySynthesizerBlockEntity>> SINGULARITY_SYNTHESIZER =
+            BLOCK_ENTITIES.register("singularity_synthesizer", () -> BlockEntityType.Builder.of(
+                    SingularitySynthesizerBlockEntity::new,
+                    ModBlocks.SINGULARITY_SYNTHESIZER.get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SingularityAlloySmelterBlockEntity>> SINGULARITY_ALLOY_SMELTER =
+            BLOCK_ENTITIES.register("singularity_alloy_smelter", () -> BlockEntityType.Builder.of(
+                    SingularityAlloySmelterBlockEntity::new,
+                    ModBlocks.SINGULARITY_ALLOY_SMELTER.get()
             ).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IndustrialPressBlockEntity>> INDUSTRIAL_PRESS =
