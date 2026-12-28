@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MXM",
+    "XDX",
+    "MXM"
+  ],
+  "key": {
+    "M": {
+      "item": "singularitycore:matter_t5"
+    },
+    "X": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "D": {
+      "item": "singularitycore:drill_head_t4"
+    }
+  },
+  "result": {
+    "id": "singularitycore:drill_head_t5",
+    "count": 1
+  }
+}

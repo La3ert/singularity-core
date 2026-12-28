@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LRL",
+    "RMR",
+    "LRL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "M": {
+      "item": "singularitycore:matter_t1"
+    }
+  },
+  "result": {
+    "id": "singularitycore:fortune_catalyst_t1",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "singularitycore:mining",
+  "probe": {
+    "item": "singularitycore:precious_probe"
+  },
+  "outputs": [
+    { "item": "minecraft:gold_ore", "count": 1, "weight": 24 },
+    { "item": "minecraft:lapis_ore", "count": 1, "weight": 20 },
+    { "item": "minecraft:diamond_ore", "count": 1, "weight": 18 },
+    { "item": "minecraft:emerald_ore", "count": 1, "weight": 10 },
+    { "item": "mekanism:fluorite_ore", "count": 1, "weight": 15 },
+    { "item": "mekanism:uranium_ore", "count": 1, "weight": 13 }
+  ],
+  "energy": 25000,
+  "time": 100
+}

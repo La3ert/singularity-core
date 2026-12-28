@@ -8,6 +8,9 @@ import com.la3ert.singularitycore.compat.AlmostUnifiedCompat;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterTier;
 import com.la3ert.singularitycore.matter.SingularityAlloyTier;
+import com.la3ert.singularitycore.miner.DrillTier;
+import com.la3ert.singularitycore.miner.MinerProbeType;
+import com.la3ert.singularitycore.smelter.FortuneCatalystTier;
 import com.la3ert.singularitycore.network.ModNetworking;
 import com.la3ert.singularitycore.registry.ModBlockEntities;
 import com.la3ert.singularitycore.registry.ModBlocks;
@@ -51,6 +54,17 @@ public class SingularityCore {
                         output.accept(ModItems.SINGULARITY_SYNTHESIZER_ITEM.get());
                         output.accept(ModItems.SINGULARITY_ALLOY_SMELTER_ITEM.get());
                         output.accept(ModItems.INDUSTRIAL_PRESS_ITEM.get());
+                        output.accept(ModItems.VIRTUAL_MINER_ITEM.get());
+                        for (MinerProbeType probe : MinerProbeType.values()) {
+                            output.accept(ModItems.ORE_PROBES.get(probe).get());
+                        }
+                        for (DrillTier tier : DrillTier.values()) {
+                            output.accept(ModItems.DRILL_HEADS.get(tier).get());
+                        }
+                        output.accept(ModItems.ORE_SMELTER_ITEM.get());
+                        for (FortuneCatalystTier tier : FortuneCatalystTier.values()) {
+                            output.accept(ModItems.FORTUNE_CATALYSTS.get(tier).get());
+                        }
                         output.accept(ModItems.PLATE_DIE.get());
                         output.accept(ModItems.GEAR_DIE.get());
                         output.accept(ModItems.IRON_PLATE.get());
@@ -197,6 +211,26 @@ public class SingularityCore {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.INDUSTRIAL_PRESS.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.VIRTUAL_MINER.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.VIRTUAL_MINER.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.ORE_SMELTER.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.ORE_SMELTER.get(),
                 (be, side) -> be.getItemHandlerForSide(side)
         );
         event.registerBlockEntity(

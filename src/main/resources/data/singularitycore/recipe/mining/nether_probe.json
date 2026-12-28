@@ -1,0 +1,15 @@
+{
+  "type": "singularitycore:mining",
+  "probe": {
+    "item": "singularitycore:nether_probe"
+  },
+  "outputs": [
+    { "item": "minecraft:nether_quartz_ore", "count": 1, "weight": 38 },
+    { "item": "minecraft:nether_gold_ore", "count": 1, "weight": 28 },
+    { "item": "minecraft:glowstone", "count": 1, "weight": 16 },
+    { "item": "minecraft:ancient_debris", "count": 1, "weight": 10 },
+    { "item": "draconicevolution:nether_draconium_ore", "count": 1, "weight": 8 }
+  ],
+  "energy": 60000,
+  "time": 120
+}

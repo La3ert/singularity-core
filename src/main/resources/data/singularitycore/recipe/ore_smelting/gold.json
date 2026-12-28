@@ -1,0 +1,16 @@
+{
+  "type": "singularitycore:ore_smelting",
+  "input": {
+    "tag": "c:ores/gold"
+  },
+  "output": {
+    "item": "minecraft:gold_ingot",
+    "count": 1
+  },
+  "byproduct": {
+    "item": "minecraft:copper_ingot",
+    "chance": 0.1
+  },
+  "energy": 8000,
+  "time": 90
+}

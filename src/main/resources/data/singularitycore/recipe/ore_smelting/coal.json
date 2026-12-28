@@ -1,0 +1,12 @@
+{
+  "type": "singularitycore:ore_smelting",
+  "input": {
+    "tag": "c:ores/coal"
+  },
+  "output": {
+    "item": "minecraft:coal",
+    "count": 1
+  },
+  "energy": 4000,
+  "time": 60
+}

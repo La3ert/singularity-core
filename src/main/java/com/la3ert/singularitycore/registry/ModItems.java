@@ -14,6 +14,12 @@ import com.la3ert.singularitycore.matter.MatterSingularityItem;
 import com.la3ert.singularitycore.matter.MatterTier;
 import com.la3ert.singularitycore.matter.SingularityAlloyItem;
 import com.la3ert.singularitycore.matter.SingularityAlloyTier;
+import com.la3ert.singularitycore.miner.DrillHeadItem;
+import com.la3ert.singularitycore.miner.DrillTier;
+import com.la3ert.singularitycore.miner.MinerProbeType;
+import com.la3ert.singularitycore.miner.OreProbeItem;
+import com.la3ert.singularitycore.smelter.FortuneCatalystItem;
+import com.la3ert.singularitycore.smelter.FortuneCatalystTier;
 import com.la3ert.singularitycore.sideconfig.ConfigurationCardItem;
 import com.la3ert.singularitycore.solar.SolarPanelTier;
 import com.la3ert.singularitycore.upgrade.UpgradeItem;
@@ -52,6 +58,16 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem("singularity_alloy_smelter", ModBlocks.SINGULARITY_ALLOY_SMELTER);
     public static final DeferredItem<BlockItem> INDUSTRIAL_PRESS_ITEM =
             ITEMS.registerSimpleBlockItem("industrial_press", ModBlocks.INDUSTRIAL_PRESS);
+    public static final DeferredItem<BlockItem> VIRTUAL_MINER_ITEM =
+            ITEMS.registerSimpleBlockItem("virtual_miner", ModBlocks.VIRTUAL_MINER);
+    public static final DeferredItem<BlockItem> ORE_SMELTER_ITEM =
+            ITEMS.registerSimpleBlockItem("ore_smelter", ModBlocks.ORE_SMELTER);
+    public static final Map<MinerProbeType, DeferredItem<OreProbeItem>> ORE_PROBES =
+            new EnumMap<>(MinerProbeType.class);
+    public static final Map<DrillTier, DeferredItem<DrillHeadItem>> DRILL_HEADS =
+            new EnumMap<>(DrillTier.class);
+    public static final Map<FortuneCatalystTier, DeferredItem<FortuneCatalystItem>> FORTUNE_CATALYSTS =
+            new EnumMap<>(FortuneCatalystTier.class);
     public static final DeferredItem<PressDieItem> PLATE_DIE =
             ITEMS.register("plate_die", () -> new PressDieItem(new Item.Properties()));
     public static final DeferredItem<PressDieItem> GEAR_DIE =
@@ -128,6 +144,24 @@ public final class ModItems {
             PARALLEL_UPGRADES.put(tier, ITEMS.register(
                     tier.getItemId(UpgradeType.PARALLEL),
                     () -> new UpgradeItem(UpgradeType.PARALLEL, tier, new Item.Properties())
+            ));
+        }
+        for (MinerProbeType probe : MinerProbeType.values()) {
+            ORE_PROBES.put(probe, ITEMS.register(
+                    probe.getItemId(),
+                    () -> new OreProbeItem(probe, new Item.Properties())
+            ));
+        }
+        for (DrillTier tier : DrillTier.values()) {
+            DRILL_HEADS.put(tier, ITEMS.register(
+                    tier.getItemId(),
+                    () -> new DrillHeadItem(tier, new Item.Properties())
+            ));
+        }
+        for (FortuneCatalystTier tier : FortuneCatalystTier.values()) {
+            FORTUNE_CATALYSTS.put(tier, ITEMS.register(
+                    tier.getItemId(),
+                    () -> new FortuneCatalystItem(tier, new Item.Properties())
             ));
         }
     }

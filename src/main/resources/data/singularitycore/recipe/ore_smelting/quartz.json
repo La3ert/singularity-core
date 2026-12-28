@@ -1,0 +1,12 @@
+{
+  "type": "singularitycore:ore_smelting",
+  "input": {
+    "tag": "c:ores/quartz"
+  },
+  "output": {
+    "item": "minecraft:quartz",
+    "count": 1
+  },
+  "energy": 6000,
+  "time": 80
+}

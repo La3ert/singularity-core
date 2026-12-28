@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "DPL",
+    "GMG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "singularitycore:common_probe"
+    },
+    "M": {
+      "item": "singularitycore:matter_t2"
+    }
+  },
+  "result": {
+    "id": "singularitycore:precious_probe",
+    "count": 1
+  }
+}

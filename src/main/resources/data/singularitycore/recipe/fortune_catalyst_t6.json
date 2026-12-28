@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MXM",
+    "XCX",
+    "MXM"
+  ],
+  "key": {
+    "M": {
+      "item": "singularitycore:matter_t6"
+    },
+    "X": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "C": {
+      "item": "singularitycore:fortune_catalyst_t5"
+    }
+  },
+  "result": {
+    "id": "singularitycore:fortune_catalyst_t6",
+    "count": 1
+  }
+}

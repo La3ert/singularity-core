@@ -1,0 +1,17 @@
+{
+  "type": "singularitycore:mining",
+  "probe": {
+    "item": "singularitycore:common_probe"
+  },
+  "outputs": [
+    { "item": "minecraft:iron_ore", "count": 1, "weight": 22 },
+    { "item": "minecraft:copper_ore", "count": 1, "weight": 16 },
+    { "item": "minecraft:coal_ore", "count": 1, "weight": 15 },
+    { "item": "minecraft:redstone_ore", "count": 1, "weight": 12 },
+    { "item": "mekanism:osmium_ore", "count": 1, "weight": 13 },
+    { "item": "mekanism:tin_ore", "count": 1, "weight": 11 },
+    { "item": "mekanism:lead_ore", "count": 1, "weight": 11 }
+  ],
+  "energy": 8000,
+  "time": 80
+}

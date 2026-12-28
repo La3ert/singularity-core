@@ -16,6 +16,8 @@
     "singularitycore:electric_furnace",
     "singularitycore:alloy_smelter",
     "singularitycore:industrial_press",
+    "singularitycore:virtual_miner",
+    "singularitycore:ore_smelter",
     "singularitycore:galvanic_cell"
   ]
 }

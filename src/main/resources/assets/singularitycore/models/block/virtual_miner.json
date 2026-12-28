@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "singularitycore:block/virtual_miner_top",
+    "bottom": "singularitycore:block/virtual_miner_bottom",
+    "side": "singularitycore:block/virtual_miner_side",
+    "front": "singularitycore:block/virtual_miner_front"
+  }
+}

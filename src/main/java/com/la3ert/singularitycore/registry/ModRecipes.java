@@ -5,6 +5,8 @@ import com.la3ert.singularitycore.machine.recipe.AlloySmeltingRecipe;
 import com.la3ert.singularitycore.machine.recipe.SingularityAlloyingRecipe;
 import com.la3ert.singularitycore.machine.recipe.SingularitySynthesisRecipe;
 import com.la3ert.singularitycore.machine.recipe.PressingRecipe;
+import com.la3ert.singularitycore.miner.recipe.MiningRecipe;
+import com.la3ert.singularitycore.smelter.recipe.OreSmeltingRecipe;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -44,6 +46,20 @@ public final class ModRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER =
             RECIPE_SERIALIZERS.register("pressing", PressingRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MiningRecipe>> MINING =
+            RECIPE_TYPES.register("mining", () -> RecipeType.simple(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "mining")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MiningRecipe>> MINING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("mining", MiningRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<OreSmeltingRecipe>> ORE_SMELTING =
+            RECIPE_TYPES.register("ore_smelting", () -> RecipeType.simple(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "ore_smelting")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<OreSmeltingRecipe>> ORE_SMELTING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("ore_smelting", OreSmeltingRecipe.Serializer::new);
 
     private ModRecipes() {}
 }

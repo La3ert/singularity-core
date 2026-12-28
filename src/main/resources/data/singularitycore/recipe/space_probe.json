@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EDE",
+    "BPB",
+    "EME"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "P": {
+      "item": "singularitycore:precious_probe"
+    },
+    "M": {
+      "item": "singularitycore:matter_t4"
+    }
+  },
+  "result": {
+    "id": "singularitycore:space_probe",
+    "count": 1
+  }
+}

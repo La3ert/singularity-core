@@ -13,6 +13,8 @@ import com.la3ert.singularitycore.machine.SingularitySynthesizerBlock;
 import com.la3ert.singularitycore.machine.IndustrialPressBlock;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlock;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
+import com.la3ert.singularitycore.miner.VirtualMinerBlock;
+import com.la3ert.singularitycore.smelter.OreSmelterBlock;
 import com.la3ert.singularitycore.solar.SolarAggregatorBlock;
 import com.la3ert.singularitycore.solar.SolarPanelBlock;
 import com.la3ert.singularitycore.solar.SolarPanelTier;
@@ -94,6 +96,28 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.METAL)
                             .lightLevel(state -> state.getValue(AbstractProcessingMachineBlock.ACTIVE) ? 8 : 0)
+            )
+    );
+    public static final DeferredBlock<VirtualMinerBlock> VIRTUAL_MINER = BLOCKS.register(
+            "virtual_miner",
+            () -> new VirtualMinerBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.5f, 6.0f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> state.getValue(VirtualMinerBlock.ACTIVE) ? 8 : 0)
+            )
+    );
+    public static final DeferredBlock<OreSmelterBlock> ORE_SMELTER = BLOCKS.register(
+            "ore_smelter",
+            () -> new OreSmelterBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.5f, 6.0f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> state.getValue(OreSmelterBlock.ACTIVE) ? 8 : 0)
             )
     );
     public static final DeferredBlock<GalvanicCellBlock> GALVANIC_CELL = BLOCKS.register(

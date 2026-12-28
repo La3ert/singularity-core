@@ -1,0 +1,8 @@
+{
+  "values": [
+    "singularitycore:common_probe",
+    "singularitycore:precious_probe",
+    "singularitycore:nether_probe",
+    "singularitycore:space_probe"
+  ]
+}

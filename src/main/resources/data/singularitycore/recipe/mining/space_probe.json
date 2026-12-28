@@ -1,0 +1,14 @@
+{
+  "type": "singularitycore:mining",
+  "probe": {
+    "item": "singularitycore:space_probe"
+  },
+  "outputs": [
+    { "item": "ad_astra:moon_desh_ore", "count": 1, "weight": 30 },
+    { "item": "ad_astra:mars_ostrum_ore", "count": 1, "weight": 25 },
+    { "item": "ad_astra:venus_calorite_ore", "count": 1, "weight": 20 },
+    { "item": "ad_astra:glacio_ice_shard_ore", "count": 1, "weight": 25 }
+  ],
+  "energy": 150000,
+  "time": 140
+}

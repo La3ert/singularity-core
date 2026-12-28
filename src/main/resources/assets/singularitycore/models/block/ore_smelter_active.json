@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "singularitycore:block/ore_smelter_top",
+    "bottom": "singularitycore:block/ore_smelter_bottom",
+    "side": "singularitycore:block/ore_smelter_side",
+    "front": "singularitycore:block/ore_smelter_front_active"
+  }
+}

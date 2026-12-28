@@ -5,6 +5,8 @@ import com.la3ert.singularitycore.galvanic.GalvanicCellMenu;
 import com.la3ert.singularitycore.machine.IndustrialPressMenu;
 import com.la3ert.singularitycore.machine.ProcessingMachineMenu;
 import com.la3ert.singularitycore.matter.MatterGeneratorMenu;
+import com.la3ert.singularitycore.miner.VirtualMinerMenu;
+import com.la3ert.singularitycore.smelter.OreSmelterMenu;
 import com.la3ert.singularitycore.solar.SolarAggregatorMenu;
 import com.la3ert.singularitycore.solar.SolarPanelMenu;
 
@@ -38,6 +40,10 @@ public final class ModMenus {
                     (id, inv, buf) -> new ProcessingMachineMenu(ModMenus.SINGULARITY_ALLOY_SMELTER.get(), id, inv, buf)));
     public static final DeferredHolder<MenuType<?>, MenuType<IndustrialPressMenu>> INDUSTRIAL_PRESS =
             MENUS.register("industrial_press", () -> IMenuTypeExtension.create(IndustrialPressMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<VirtualMinerMenu>> VIRTUAL_MINER =
+            MENUS.register("virtual_miner", () -> IMenuTypeExtension.create(VirtualMinerMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<OreSmelterMenu>> ORE_SMELTER =
+            MENUS.register("ore_smelter", () -> IMenuTypeExtension.create(OreSmelterMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<GalvanicCellMenu>> GALVANIC_CELL =
             MENUS.register("galvanic_cell", () -> IMenuTypeExtension.create(GalvanicCellMenu::new));
 

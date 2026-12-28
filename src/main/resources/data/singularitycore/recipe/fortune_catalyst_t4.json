@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MXM",
+    "XCX",
+    "MXM"
+  ],
+  "key": {
+    "M": {
+      "item": "singularitycore:matter_t4"
+    },
+    "X": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "singularitycore:fortune_catalyst_t3"
+    }
+  },
+  "result": {
+    "id": "singularitycore:fortune_catalyst_t4",
+    "count": 1
+  }
+}

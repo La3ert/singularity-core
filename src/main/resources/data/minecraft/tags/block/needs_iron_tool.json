@@ -18,6 +18,8 @@
     "singularitycore:alloy_smelter",
     "singularitycore:singularity_synthesizer",
     "singularitycore:singularity_alloy_smelter",
-    "singularitycore:industrial_press"
+    "singularitycore:industrial_press",
+    "singularitycore:virtual_miner",
+    "singularitycore:ore_smelter"
   ]
 }

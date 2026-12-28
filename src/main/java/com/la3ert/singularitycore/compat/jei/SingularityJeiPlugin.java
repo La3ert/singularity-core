@@ -6,6 +6,8 @@ import java.util.List;
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.machine.recipe.AlloySmeltingRecipe;
 import com.la3ert.singularitycore.machine.recipe.PressingRecipe;
+import com.la3ert.singularitycore.miner.recipe.MiningRecipe;
+import com.la3ert.singularitycore.smelter.recipe.OreSmeltingRecipe;
 import com.la3ert.singularitycore.registry.ModItems;
 import com.la3ert.singularitycore.registry.ModRecipes;
 import com.la3ert.singularitycore.sideconfig.ISideConfigScreen;
@@ -40,7 +42,9 @@ public class SingularityJeiPlugin implements IModPlugin {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(
                 new AlloySmeltingJeiCategory(guiHelper),
-                new PressingJeiCategory(guiHelper)
+                new PressingJeiCategory(guiHelper),
+                new MiningJeiCategory(guiHelper),
+                new OreSmeltingJeiCategory(guiHelper)
         );
     }
 
@@ -63,6 +67,22 @@ public class SingularityJeiPlugin implements IModPlugin {
                 .map(RecipeHolder::value)
                 .toList();
         registration.addRecipes(PressingJeiCategory.RECIPE_TYPE, pressingRecipes);
+
+        List<MiningRecipe> miningRecipes = level.getRecipeManager()
+                .getAllRecipesFor(ModRecipes.MINING.get())
+                .stream()
+                .map(RecipeHolder::value)
+                .filter(r -> !r.resolveOutputs().isEmpty())
+                .toList();
+        registration.addRecipes(MiningJeiCategory.RECIPE_TYPE, miningRecipes);
+
+        List<OreSmeltingRecipe> smeltingRecipes = level.getRecipeManager()
+                .getAllRecipesFor(ModRecipes.ORE_SMELTING.get())
+                .stream()
+                .map(RecipeHolder::value)
+                .filter(r -> !r.resolveOutput().isEmpty())
+                .toList();
+        registration.addRecipes(OreSmeltingJeiCategory.RECIPE_TYPE, smeltingRecipes);
     }
 
     @Override
@@ -70,6 +90,8 @@ public class SingularityJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.ELECTRIC_FURNACE_ITEM.get(), RecipeTypes.SMELTING);
         registration.addRecipeCatalyst(ModItems.ALLOY_SMELTER_ITEM.get(), AlloySmeltingJeiCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(ModItems.INDUSTRIAL_PRESS_ITEM.get(), PressingJeiCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(ModItems.VIRTUAL_MINER_ITEM.get(), MiningJeiCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(ModItems.ORE_SMELTER_ITEM.get(), OreSmeltingJeiCategory.RECIPE_TYPE);
     }
 
     @Override

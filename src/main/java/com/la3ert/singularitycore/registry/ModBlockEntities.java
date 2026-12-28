@@ -9,6 +9,8 @@ import com.la3ert.singularitycore.machine.SingularitySynthesizerBlockEntity;
 import com.la3ert.singularitycore.machine.IndustrialPressBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
+import com.la3ert.singularitycore.miner.VirtualMinerBlockEntity;
+import com.la3ert.singularitycore.smelter.OreSmelterBlockEntity;
 import com.la3ert.singularitycore.solar.SolarAggregatorBlockEntity;
 import com.la3ert.singularitycore.solar.SolarPanelBlockEntity;
 import com.la3ert.singularitycore.solar.SolarPanelTier;
@@ -78,6 +80,18 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("industrial_press", () -> BlockEntityType.Builder.of(
                     IndustrialPressBlockEntity::new,
                     ModBlocks.INDUSTRIAL_PRESS.get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VirtualMinerBlockEntity>> VIRTUAL_MINER =
+            BLOCK_ENTITIES.register("virtual_miner", () -> BlockEntityType.Builder.of(
+                    VirtualMinerBlockEntity::new,
+                    ModBlocks.VIRTUAL_MINER.get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OreSmelterBlockEntity>> ORE_SMELTER =
+            BLOCK_ENTITIES.register("ore_smelter", () -> BlockEntityType.Builder.of(
+                    OreSmelterBlockEntity::new,
+                    ModBlocks.ORE_SMELTER.get()
             ).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GalvanicCellBlockEntity>> GALVANIC_CELL =

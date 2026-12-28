@@ -1,0 +1,12 @@
+{
+  "type": "singularitycore:ore_smelting",
+  "input": {
+    "tag": "c:ores/emerald"
+  },
+  "output": {
+    "item": "minecraft:emerald",
+    "count": 1
+  },
+  "energy": 12000,
+  "time": 100
+}

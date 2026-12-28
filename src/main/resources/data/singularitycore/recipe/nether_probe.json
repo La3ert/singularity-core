@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QOQ",
+    "GPG",
+    "QMQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "singularitycore:common_probe"
+    },
+    "M": {
+      "item": "singularitycore:matter_t3"
+    }
+  },
+  "result": {
+    "id": "singularitycore:nether_probe",
+    "count": 1
+  }
+}

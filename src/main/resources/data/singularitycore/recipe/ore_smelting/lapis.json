@@ -1,0 +1,12 @@
+{
+  "type": "singularitycore:ore_smelting",
+  "input": {
+    "tag": "c:ores/lapis"
+  },
+  "output": {
+    "item": "minecraft:lapis_lazuli",
+    "count": 4
+  },
+  "energy": 5000,
+  "time": 70
+}

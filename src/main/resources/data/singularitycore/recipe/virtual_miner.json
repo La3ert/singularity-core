@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IRI",
+    "BPB",
+    "CMC"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "B": {
+      "item": "minecraft:copper_ingot"
+    },
+    "P": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "C": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "singularitycore:matter_t1"
+    }
+  },
+  "result": {
+    "id": "singularitycore:virtual_miner",
+    "count": 1
+  }
+}

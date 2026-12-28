@@ -1,0 +1,16 @@
+{
+  "type": "singularitycore:ore_smelting",
+  "input": {
+    "item": "minecraft:ancient_debris"
+  },
+  "output": {
+    "item": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "byproduct": {
+    "item": "draconicevolution:draconium_dust",
+    "chance": 0.08
+  },
+  "energy": 25000,
+  "time": 120
+}
