@@ -29,6 +29,15 @@
   "item.singularitycore.matter_t7": "Chaotic Matter (T7)",
   "item.singularitycore.matter_t8": "Singular Matter (T8)",
 
+  "item.singularitycore.matter_alloy_t1": "Stone Matter Alloy (T1)",
+  "item.singularitycore.matter_alloy_t2": "Industrial Matter Alloy (T2)",
+  "item.singularitycore.matter_alloy_t3": "Flux Matter Alloy (T3)",
+  "item.singularitycore.matter_alloy_t4": "Isotopic Matter Alloy (T4)",
+  "item.singularitycore.matter_alloy_t5": "Wyvern Matter Alloy (T5)",
+  "item.singularitycore.matter_alloy_t6": "Antimatter Alloy (T6)",
+  "item.singularitycore.matter_alloy_t7": "Chaotic Matter Alloy (T7)",
+  "item.singularitycore.matter_alloy_t8": "Singular Matter Alloy (T8)",
+
   "item.singularitycore.matter_singularity_t1": "Stone Matter Singularity (T1)",
   "item.singularitycore.matter_singularity_t2": "Industrial Matter Singularity (T2)",
   "item.singularitycore.matter_singularity_t3": "Flux Matter Singularity (T3)",

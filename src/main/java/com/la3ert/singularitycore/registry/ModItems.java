@@ -6,6 +6,7 @@ import java.util.Map;
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.galvanic.MetalOxideItem;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
+import com.la3ert.singularitycore.matter.MatterAlloyItem;
 import com.la3ert.singularitycore.matter.MatterItem;
 import com.la3ert.singularitycore.matter.MatterSampleItem;
 import com.la3ert.singularitycore.matter.MatterSingularityItem;
@@ -29,6 +30,8 @@ public final class ModItems {
     public static final Map<MatterTier, DeferredItem<MatterItem>> MATTER = new EnumMap<>(MatterTier.class);
     public static final Map<MatterTier, DeferredItem<MatterSampleItem>> MATTER_SAMPLES = new EnumMap<>(MatterTier.class);
     public static final Map<MatterTier, DeferredItem<MatterSingularityItem>> MATTER_SINGULARITIES =
+            new EnumMap<>(MatterTier.class);
+    public static final Map<MatterTier, DeferredItem<MatterAlloyItem>> MATTER_ALLOYS =
             new EnumMap<>(MatterTier.class);
     public static final Map<SingularityAlloyTier, DeferredItem<SingularityAlloyItem>> SINGULARITY_ALLOYS =
             new EnumMap<>(SingularityAlloyTier.class);
@@ -70,6 +73,10 @@ public final class ModItems {
             MATTER_SINGULARITIES.put(tier, ITEMS.register(
                     "matter_singularity_" + tier.getId(),
                     () -> new MatterSingularityItem(tier, new Item.Properties())
+            ));
+            MATTER_ALLOYS.put(tier, ITEMS.register(
+                    "matter_alloy_" + tier.getId(),
+                    () -> new MatterAlloyItem(tier, new Item.Properties())
             ));
         }
         for (SingularityAlloyTier tier : SingularityAlloyTier.values()) {

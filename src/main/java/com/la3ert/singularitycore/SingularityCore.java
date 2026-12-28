@@ -70,6 +70,9 @@ public class SingularityCore {
                             output.accept(ModItems.MATTER.get(tier).get());
                         }
                         for (MatterTier tier : MatterTier.values()) {
+                            output.accept(ModItems.MATTER_ALLOYS.get(tier).get());
+                        }
+                        for (MatterTier tier : MatterTier.values()) {
                             output.accept(ModItems.MATTER_SINGULARITIES.get(tier).get());
                         }
                         for (SingularityAlloyTier tier : SingularityAlloyTier.values()) {
