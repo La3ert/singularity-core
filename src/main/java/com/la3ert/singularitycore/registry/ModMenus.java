@@ -29,6 +29,9 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<ProcessingMachineMenu>> ALLOY_SMELTER =
             MENUS.register("alloy_smelter", () -> IMenuTypeExtension.create(
                     (id, inv, buf) -> new ProcessingMachineMenu(ModMenus.ALLOY_SMELTER.get(), id, inv, buf)));
+    public static final DeferredHolder<MenuType<?>, MenuType<ProcessingMachineMenu>> SINGULARITY_SYNTHESIZER =
+            MENUS.register("singularity_synthesizer", () -> IMenuTypeExtension.create(
+                    (id, inv, buf) -> new ProcessingMachineMenu(ModMenus.SINGULARITY_SYNTHESIZER.get(), id, inv, buf)));
     public static final DeferredHolder<MenuType<?>, MenuType<GalvanicCellMenu>> GALVANIC_CELL =
             MENUS.register("galvanic_cell", () -> IMenuTypeExtension.create(GalvanicCellMenu::new));
 
