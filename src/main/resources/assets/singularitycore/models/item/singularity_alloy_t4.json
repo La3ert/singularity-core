@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "singularitycore:item/matter_t8"
+    "layer0": "singularitycore:item/singularity_alloy_t4"
   }
 }
