@@ -17,6 +17,7 @@
   "block.singularitycore.electric_furnace": "Электропечь",
   "block.singularitycore.alloy_smelter": "Плавильня сплавов",
   "block.singularitycore.singularity_synthesizer": "Синтезатор сингулярностей",
+  "block.singularitycore.singularity_alloy_smelter": "Сингулярная плавильня",
   "block.singularitycore.galvanic_cell": "Гальваническая ячейка",
 
   "item.singularitycore.matter_t1": "Каменная материя (Т1)",
@@ -110,6 +111,7 @@
   "tooltip.singularitycore.electric_furnace_desc": "Электрическая переплавка с модулями",
   "tooltip.singularitycore.alloy_smelter_desc": "Сплавы до 4 ингредиентов за рецепт",
   "tooltip.singularitycore.singularity_synthesizer_desc": "Сжимает материю в сингулярности (64-бит FE)",
+  "tooltip.singularitycore.singularity_alloy_smelter_desc": "Плавит сингулярности в сплавы (64-бит FE)",
   "tooltip.singularitycore.machine_energy_cost": "База: %s / предмет",
   "tooltip.singularitycore.machine_upgrades": "Поддерживает модули скорости и параллельности (Т1–Т8)",
   "tooltip.singularitycore.upgrade_parallel": "Параллельность: ×%s операций",

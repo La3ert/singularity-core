@@ -44,6 +44,8 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem("alloy_smelter", ModBlocks.ALLOY_SMELTER);
     public static final DeferredItem<BlockItem> SINGULARITY_SYNTHESIZER_ITEM =
             ITEMS.registerSimpleBlockItem("singularity_synthesizer", ModBlocks.SINGULARITY_SYNTHESIZER);
+    public static final DeferredItem<BlockItem> SINGULARITY_ALLOY_SMELTER_ITEM =
+            ITEMS.registerSimpleBlockItem("singularity_alloy_smelter", ModBlocks.SINGULARITY_ALLOY_SMELTER);
     public static final DeferredItem<BlockItem> GALVANIC_CELL_ITEM =
             ITEMS.registerSimpleBlockItem("galvanic_cell", ModBlocks.GALVANIC_CELL);
     public static final DeferredItem<MetalOxideItem> IRON_OXIDE =

@@ -48,6 +48,7 @@ public class SingularityCore {
                         output.accept(ModItems.ELECTRIC_FURNACE_ITEM.get());
                         output.accept(ModItems.ALLOY_SMELTER_ITEM.get());
                         output.accept(ModItems.SINGULARITY_SYNTHESIZER_ITEM.get());
+                        output.accept(ModItems.SINGULARITY_ALLOY_SMELTER_ITEM.get());
                         for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
                             output.accept(ModItems.MATTER_GENERATOR_ITEMS.get(tier).get());
                         }
@@ -160,6 +161,16 @@ public class SingularityCore {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.SINGULARITY_SYNTHESIZER.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.SINGULARITY_ALLOY_SMELTER.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.SINGULARITY_ALLOY_SMELTER.get(),
                 (be, side) -> be.getItemHandlerForSide(side)
         );
         event.registerBlockEntity(

@@ -44,6 +44,7 @@ public class SingularityCoreClient {
         event.register(ModMenus.ELECTRIC_FURNACE.get(), ProcessingMachineScreen::new);
         event.register(ModMenus.ALLOY_SMELTER.get(), ProcessingMachineScreen::new);
         event.register(ModMenus.SINGULARITY_SYNTHESIZER.get(), ProcessingMachineScreen::new);
+        event.register(ModMenus.SINGULARITY_ALLOY_SMELTER.get(), ProcessingMachineScreen::new);
         event.register(ModMenus.GALVANIC_CELL.get(), GalvanicCellScreen::new);
     }
 }

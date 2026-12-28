@@ -17,6 +17,7 @@
   "block.singularitycore.electric_furnace": "Electric Furnace",
   "block.singularitycore.alloy_smelter": "Alloy Smelter",
   "block.singularitycore.singularity_synthesizer": "Singularity Synthesizer",
+  "block.singularitycore.singularity_alloy_smelter": "Singularity Alloy Smelter",
   "block.singularitycore.galvanic_cell": "Galvanic Cell",
 
   "item.singularitycore.matter_t1": "Stone Matter (T1)",
@@ -110,6 +111,7 @@
   "tooltip.singularitycore.electric_furnace_desc": "Electric smelting with speed & parallelism",
   "tooltip.singularitycore.alloy_smelter_desc": "Alloys up to 4 ingredients per recipe",
   "tooltip.singularitycore.singularity_synthesizer_desc": "Compresses Matter into Singularities (64-bit FE)",
+  "tooltip.singularitycore.singularity_alloy_smelter_desc": "Fuses Singularities into alloys (64-bit FE)",
   "tooltip.singularitycore.machine_energy_cost": "Base cost: %s / item",
   "tooltip.singularitycore.machine_upgrades": "Supports Speed & Parallelism Modules (T1–T8)",
   "tooltip.singularitycore.upgrade_parallel": "Parallelism: ×%s operations",
