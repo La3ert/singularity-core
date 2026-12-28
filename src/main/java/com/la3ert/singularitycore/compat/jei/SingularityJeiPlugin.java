@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.machine.recipe.AlloySmeltingRecipe;
+import com.la3ert.singularitycore.machine.recipe.PressingRecipe;
 import com.la3ert.singularitycore.registry.ModItems;
 import com.la3ert.singularitycore.registry.ModRecipes;
 import com.la3ert.singularitycore.sideconfig.ISideConfigScreen;
@@ -36,7 +37,11 @@ public class SingularityJeiPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        registration.addRecipeCategories(new AlloySmeltingJeiCategory(registration.getJeiHelpers().getGuiHelper()));
+        var guiHelper = registration.getJeiHelpers().getGuiHelper();
+        registration.addRecipeCategories(
+                new AlloySmeltingJeiCategory(guiHelper),
+                new PressingJeiCategory(guiHelper)
+        );
     }
 
     @Override
@@ -51,12 +56,20 @@ public class SingularityJeiPlugin implements IModPlugin {
                 .map(RecipeHolder::value)
                 .toList();
         registration.addRecipes(AlloySmeltingJeiCategory.RECIPE_TYPE, recipes);
+
+        List<PressingRecipe> pressingRecipes = level.getRecipeManager()
+                .getAllRecipesFor(ModRecipes.PRESSING.get())
+                .stream()
+                .map(RecipeHolder::value)
+                .toList();
+        registration.addRecipes(PressingJeiCategory.RECIPE_TYPE, pressingRecipes);
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModItems.ELECTRIC_FURNACE_ITEM.get(), RecipeTypes.SMELTING);
         registration.addRecipeCatalyst(ModItems.ALLOY_SMELTER_ITEM.get(), AlloySmeltingJeiCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(ModItems.INDUSTRIAL_PRESS_ITEM.get(), PressingJeiCategory.RECIPE_TYPE);
     }
 
     @Override

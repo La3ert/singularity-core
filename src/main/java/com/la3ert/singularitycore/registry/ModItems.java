@@ -5,6 +5,7 @@ import java.util.Map;
 
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.galvanic.MetalOxideItem;
+import com.la3ert.singularitycore.machine.PressDieItem;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterItem;
 import com.la3ert.singularitycore.matter.MatterSampleItem;
@@ -35,6 +36,28 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem("electric_furnace", ModBlocks.ELECTRIC_FURNACE);
     public static final DeferredItem<BlockItem> ALLOY_SMELTER_ITEM =
             ITEMS.registerSimpleBlockItem("alloy_smelter", ModBlocks.ALLOY_SMELTER);
+    public static final DeferredItem<BlockItem> INDUSTRIAL_PRESS_ITEM =
+            ITEMS.registerSimpleBlockItem("industrial_press", ModBlocks.INDUSTRIAL_PRESS);
+    public static final DeferredItem<PressDieItem> PLATE_DIE =
+            ITEMS.register("plate_die", () -> new PressDieItem(new Item.Properties()));
+    public static final DeferredItem<PressDieItem> GEAR_DIE =
+            ITEMS.register("gear_die", () -> new PressDieItem(new Item.Properties()));
+    public static final DeferredItem<Item> IRON_PLATE =
+            ITEMS.registerSimpleItem("iron_plate");
+    public static final DeferredItem<Item> COPPER_PLATE =
+            ITEMS.registerSimpleItem("copper_plate");
+    public static final DeferredItem<Item> GOLD_PLATE =
+            ITEMS.registerSimpleItem("gold_plate");
+    public static final DeferredItem<Item> STEEL_PLATE =
+            ITEMS.registerSimpleItem("steel_plate");
+    public static final DeferredItem<Item> IRON_GEAR =
+            ITEMS.registerSimpleItem("iron_gear");
+    public static final DeferredItem<Item> COPPER_GEAR =
+            ITEMS.registerSimpleItem("copper_gear");
+    public static final DeferredItem<Item> GOLD_GEAR =
+            ITEMS.registerSimpleItem("gold_gear");
+    public static final DeferredItem<Item> STEEL_GEAR =
+            ITEMS.registerSimpleItem("steel_gear");
     public static final DeferredItem<BlockItem> GALVANIC_CELL_ITEM =
             ITEMS.registerSimpleBlockItem("galvanic_cell", ModBlocks.GALVANIC_CELL);
     public static final DeferredItem<MetalOxideItem> IRON_OXIDE =

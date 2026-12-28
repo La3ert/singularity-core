@@ -40,6 +40,7 @@ public class Config {
 
     public static final ModConfigSpec.LongValue ELECTRIC_FURNACE_BASE_ENERGY;
     public static final ModConfigSpec.IntValue ELECTRIC_FURNACE_BASE_TICKS;
+    public static final ModConfigSpec.BooleanValue CONFIGURE_ALMOST_UNIFIED_PRIORITIES;
     public static final ModConfigSpec.DoubleValue GALVANIC_POWER_SCALE;
     public static final ModConfigSpec.DoubleValue GALVANIC_FARADAY_CHARGE_BASE;
     public static final ModConfigSpec.LongValue GALVANIC_ENERGY_CAPACITY;
@@ -120,6 +121,12 @@ public class Config {
         ELECTRIC_FURNACE_BASE_TICKS = BUILDER
                 .comment("Base smelting time in Electric Furnace (ticks; 200 = 10s).")
                 .defineInRange("electricFurnaceBaseTicks", 200, 1, 72_000);
+        BUILDER.pop();
+
+        BUILDER.push("compat");
+        CONFIGURE_ALMOST_UNIFIED_PRIORITIES = BUILDER
+                .comment("When Almost Unified is loaded and singularitycore is absent from mod_priorities, set priority order minecraft -> singularitycore -> ad_astra -> mekanism.")
+                .define("configureAlmostUnifiedPriorities", true);
         BUILDER.pop();
 
         BUILDER.push("galvanic_cell");

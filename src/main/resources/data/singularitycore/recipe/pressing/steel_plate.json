@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/steel"
+      }
+    }
+  ],
+  "type": "singularitycore:pressing",
+  "template": {
+    "item": "singularitycore:plate_die"
+  },
+  "input": {
+    "tag": "c:ingots/steel",
+    "count": 1
+  },
+  "result": {
+    "id": "singularitycore:steel_plate",
+    "count": 1
+  },
+  "energy": 6000,
+  "time": 100
+}

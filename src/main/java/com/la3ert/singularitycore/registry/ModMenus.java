@@ -2,6 +2,7 @@ package com.la3ert.singularitycore.registry;
 
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.galvanic.GalvanicCellMenu;
+import com.la3ert.singularitycore.machine.IndustrialPressMenu;
 import com.la3ert.singularitycore.machine.ProcessingMachineMenu;
 import com.la3ert.singularitycore.matter.MatterGeneratorMenu;
 import com.la3ert.singularitycore.solar.SolarAggregatorMenu;
@@ -29,6 +30,8 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<ProcessingMachineMenu>> ALLOY_SMELTER =
             MENUS.register("alloy_smelter", () -> IMenuTypeExtension.create(
                     (id, inv, buf) -> new ProcessingMachineMenu(ModMenus.ALLOY_SMELTER.get(), id, inv, buf)));
+    public static final DeferredHolder<MenuType<?>, MenuType<IndustrialPressMenu>> INDUSTRIAL_PRESS =
+            MENUS.register("industrial_press", () -> IMenuTypeExtension.create(IndustrialPressMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<GalvanicCellMenu>> GALVANIC_CELL =
             MENUS.register("galvanic_cell", () -> IMenuTypeExtension.create(GalvanicCellMenu::new));
 

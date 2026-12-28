@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "singularitycore:block/industrial_press_top",
+    "bottom": "singularitycore:block/industrial_press_bottom",
+    "side": "singularitycore:block/industrial_press_side",
+    "front": "singularitycore:block/industrial_press_front"
+  }
+}
