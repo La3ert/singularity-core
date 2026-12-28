@@ -12,6 +12,8 @@
     "singularitycore:solar_panel_t5",
     "singularitycore:solar_panel_t6",
     "singularitycore:solar_panel_t7",
-    "singularitycore:solar_panel_t8"
+    "singularitycore:solar_panel_t8",
+    "singularitycore:electric_furnace",
+    "singularitycore:alloy_smelter"
   ]
 }

@@ -68,6 +68,21 @@ public class MachineSideConfig {
         return config;
     }
 
+    public static MachineSideConfig processingMachineDefault() {
+        MachineSideConfig config = new MachineSideConfig();
+        config.setMode(SideChannel.ITEM, RelativeSide.LEFT, SideMode.INPUT);
+        config.setMode(SideChannel.ITEM, RelativeSide.TOP, SideMode.INPUT);
+        config.setMode(SideChannel.ITEM, RelativeSide.RIGHT, SideMode.OUTPUT);
+        for (RelativeSide side : RelativeSide.values()) {
+            config.setMode(SideChannel.ENERGY, side, SideMode.INPUT);
+        }
+        config.itemAutoInput = false;
+        config.itemAutoOutput = false;
+        config.energyAutoInput = false;
+        config.energyAutoOutput = false;
+        return config;
+    }
+
     public static MachineSideConfig fromPacked(int packed) {
         MachineSideConfig config = new MachineSideConfig();
         config.unpack(packed);

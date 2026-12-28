@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IRI",
+    "CFC",
+    "IMI"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:redstone" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "F": { "item": "minecraft:furnace" },
+    "M": { "item": "singularitycore:matter_t1" }
+  },
+  "result": {
+    "id": "singularitycore:electric_furnace",
+    "count": 1
+  }
+}

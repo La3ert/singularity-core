@@ -10,6 +10,9 @@ import com.la3ert.singularitycore.matter.MatterSampleItem;
 import com.la3ert.singularitycore.matter.MatterTier;
 import com.la3ert.singularitycore.sideconfig.ConfigurationCardItem;
 import com.la3ert.singularitycore.solar.SolarPanelTier;
+import com.la3ert.singularitycore.upgrade.UpgradeItem;
+import com.la3ert.singularitycore.upgrade.UpgradeTier;
+import com.la3ert.singularitycore.upgrade.UpgradeType;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -27,6 +30,12 @@ public final class ModItems {
             new EnumMap<>(SolarPanelTier.class);
     public static final DeferredItem<BlockItem> SOLAR_AGGREGATOR_ITEM =
             ITEMS.registerSimpleBlockItem("solar_aggregator", ModBlocks.SOLAR_AGGREGATOR);
+    public static final DeferredItem<BlockItem> ELECTRIC_FURNACE_ITEM =
+            ITEMS.registerSimpleBlockItem("electric_furnace", ModBlocks.ELECTRIC_FURNACE);
+    public static final DeferredItem<BlockItem> ALLOY_SMELTER_ITEM =
+            ITEMS.registerSimpleBlockItem("alloy_smelter", ModBlocks.ALLOY_SMELTER);
+    public static final Map<UpgradeTier, DeferredItem<UpgradeItem>> SPEED_UPGRADES = new EnumMap<>(UpgradeTier.class);
+    public static final Map<UpgradeTier, DeferredItem<UpgradeItem>> PARALLEL_UPGRADES = new EnumMap<>(UpgradeTier.class);
     public static final DeferredItem<ConfigurationCardItem> CONFIGURATION_CARD =
             ITEMS.register("configuration_card", () -> new ConfigurationCardItem(new Item.Properties().stacksTo(1)));
 
@@ -46,6 +55,16 @@ public final class ModItems {
                     tier,
                     ITEMS.registerSimpleBlockItem(tier.getBlockId(), ModBlocks.SOLAR_PANELS.get(tier))
             );
+        }
+        for (UpgradeTier tier : UpgradeTier.values()) {
+            SPEED_UPGRADES.put(tier, ITEMS.register(
+                    tier.getItemId(UpgradeType.SPEED),
+                    () -> new UpgradeItem(UpgradeType.SPEED, tier, new Item.Properties())
+            ));
+            PARALLEL_UPGRADES.put(tier, ITEMS.register(
+                    tier.getItemId(UpgradeType.PARALLEL),
+                    () -> new UpgradeItem(UpgradeType.PARALLEL, tier, new Item.Properties())
+            ));
         }
     }
 

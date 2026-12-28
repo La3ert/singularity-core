@@ -1,6 +1,7 @@
 package com.la3ert.singularitycore.registry;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.machine.ProcessingMachineMenu;
 import com.la3ert.singularitycore.matter.MatterGeneratorMenu;
 import com.la3ert.singularitycore.solar.SolarAggregatorMenu;
 import com.la3ert.singularitycore.solar.SolarPanelMenu;
@@ -21,6 +22,12 @@ public final class ModMenus {
             MENUS.register("solar_panel", () -> IMenuTypeExtension.create(SolarPanelMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<SolarAggregatorMenu>> SOLAR_AGGREGATOR =
             MENUS.register("solar_aggregator", () -> IMenuTypeExtension.create(SolarAggregatorMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<ProcessingMachineMenu>> ELECTRIC_FURNACE =
+            MENUS.register("electric_furnace", () -> IMenuTypeExtension.create(
+                    (id, inv, buf) -> new ProcessingMachineMenu(ModMenus.ELECTRIC_FURNACE.get(), id, inv, buf)));
+    public static final DeferredHolder<MenuType<?>, MenuType<ProcessingMachineMenu>> ALLOY_SMELTER =
+            MENUS.register("alloy_smelter", () -> IMenuTypeExtension.create(
+                    (id, inv, buf) -> new ProcessingMachineMenu(ModMenus.ALLOY_SMELTER.get(), id, inv, buf)));
 
     private ModMenus() {}
 }

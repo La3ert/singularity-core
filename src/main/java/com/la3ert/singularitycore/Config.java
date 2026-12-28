@@ -2,6 +2,7 @@ package com.la3ert.singularitycore;
 
 import com.la3ert.singularitycore.matter.MatterTier;
 import com.la3ert.singularitycore.solar.SolarPanelTier;
+import com.la3ert.singularitycore.upgrade.UpgradeTier;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -35,6 +36,17 @@ public class Config {
     public static final ModConfigSpec.LongValue SOLAR_BASE_FE_T8;
     public static final ModConfigSpec.DoubleValue SOLAR_RAIN_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue SOLAR_THUNDER_MULTIPLIER;
+
+    public static final ModConfigSpec.LongValue ELECTRIC_FURNACE_BASE_ENERGY;
+    public static final ModConfigSpec.IntValue ELECTRIC_FURNACE_BASE_TICKS;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T1;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T2;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T3;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T4;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T5;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T6;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T7;
+    public static final ModConfigSpec.DoubleValue SPEED_ENERGY_MULT_T8;
 
     static {
         BUILDER.push("matter_generators");
@@ -92,6 +104,34 @@ public class Config {
                 .comment("Thunderstorm multiplier on atmospheric planets (applied only when Ad Astra is loaded).")
                 .defineInRange("thunderMultiplier", 0.25, 0.0, 1.0);
         BUILDER.pop();
+
+        BUILDER.push("machines");
+        ELECTRIC_FURNACE_BASE_ENERGY = BUILDER
+                .comment("Total energy per smelting operation in Electric Furnace (FE).")
+                .defineInRange("electricFurnaceBaseEnergy", 4_000L, 1L, Long.MAX_VALUE);
+        ELECTRIC_FURNACE_BASE_TICKS = BUILDER
+                .comment("Base smelting time in Electric Furnace (ticks; 200 = 10s).")
+                .defineInRange("electricFurnaceBaseTicks", 200, 1, 72_000);
+        BUILDER.pop();
+
+        BUILDER.push("speed_upgrades");
+        SPEED_ENERGY_MULT_T1 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T1.")
+                .defineInRange("t1EnergyMult", 1.20, 0.1, 100.0);
+        SPEED_ENERGY_MULT_T2 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T2.")
+                .defineInRange("t2EnergyMult", 1.40, 0.1, 100.0);
+        SPEED_ENERGY_MULT_T3 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T3.")
+                .defineInRange("t3EnergyMult", 1.70, 0.1, 100.0);
+        SPEED_ENERGY_MULT_T4 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T4.")
+                .defineInRange("t4EnergyMult", 2.10, 0.1, 100.0);
+        SPEED_ENERGY_MULT_T5 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T5.")
+                .defineInRange("t5EnergyMult", 2.60, 0.1, 100.0);
+        SPEED_ENERGY_MULT_T6 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T6.")
+                .defineInRange("t6EnergyMult", 3.20, 0.1, 100.0);
+        SPEED_ENERGY_MULT_T7 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T7.")
+                .defineInRange("t7EnergyMult", 4.00, 0.1, 100.0);
+        SPEED_ENERGY_MULT_T8 = BUILDER.comment("Energy cost multiplier per operation for Speed Upgrade T8 (instant 1 tick).")
+                .defineInRange("t8EnergyMult", 5.00, 0.1, 100.0);
+        BUILDER.pop();
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();
@@ -119,6 +159,19 @@ public class Config {
             case T6 -> SOLAR_BASE_FE_T6.getAsLong();
             case T7 -> SOLAR_BASE_FE_T7.getAsLong();
             case T8 -> SOLAR_BASE_FE_T8.getAsLong();
+        };
+    }
+
+    public static double getSpeedUpgradeEnergyMult(UpgradeTier tier) {
+        return switch (tier) {
+            case T1 -> SPEED_ENERGY_MULT_T1.getAsDouble();
+            case T2 -> SPEED_ENERGY_MULT_T2.getAsDouble();
+            case T3 -> SPEED_ENERGY_MULT_T3.getAsDouble();
+            case T4 -> SPEED_ENERGY_MULT_T4.getAsDouble();
+            case T5 -> SPEED_ENERGY_MULT_T5.getAsDouble();
+            case T6 -> SPEED_ENERGY_MULT_T6.getAsDouble();
+            case T7 -> SPEED_ENERGY_MULT_T7.getAsDouble();
+            case T8 -> SPEED_ENERGY_MULT_T8.getAsDouble();
         };
     }
 }

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "singularitycore:block/electric_furnace_top",
+    "bottom": "singularitycore:block/electric_furnace_bottom",
+    "side": "singularitycore:block/electric_furnace_side",
+    "front": "singularitycore:block/electric_furnace_front"
+  }
+}

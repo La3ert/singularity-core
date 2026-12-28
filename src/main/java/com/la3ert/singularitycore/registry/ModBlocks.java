@@ -4,6 +4,9 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.machine.AbstractProcessingMachineBlock;
+import com.la3ert.singularitycore.machine.AlloySmelterBlock;
+import com.la3ert.singularitycore.machine.ElectricFurnaceBlock;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlock;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.solar.SolarAggregatorBlock;
@@ -32,6 +35,28 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.METAL)
                             .lightLevel(state -> state.getValue(SolarAggregatorBlock.ACTIVE) ? 8 : 0)
+            )
+    );
+    public static final DeferredBlock<ElectricFurnaceBlock> ELECTRIC_FURNACE = BLOCKS.register(
+            "electric_furnace",
+            () -> new ElectricFurnaceBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.5f, 6.0f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> state.getValue(AbstractProcessingMachineBlock.ACTIVE) ? 8 : 0)
+            )
+    );
+    public static final DeferredBlock<AlloySmelterBlock> ALLOY_SMELTER = BLOCKS.register(
+            "alloy_smelter",
+            () -> new AlloySmelterBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.5f, 6.0f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> state.getValue(AbstractProcessingMachineBlock.ACTIVE) ? 8 : 0)
             )
     );
 

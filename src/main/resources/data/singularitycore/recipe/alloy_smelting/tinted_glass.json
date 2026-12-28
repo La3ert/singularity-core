@@ -1,0 +1,13 @@
+{
+  "type": "singularitycore:alloy_smelting",
+  "ingredients": [
+    { "item": "minecraft:amethyst_shard", "count": 4 },
+    { "item": "minecraft:glass", "count": 1 }
+  ],
+  "result": {
+    "id": "minecraft:tinted_glass",
+    "count": 2
+  },
+  "energy": 8000,
+  "time": 100
+}
