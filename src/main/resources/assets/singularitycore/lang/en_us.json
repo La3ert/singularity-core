@@ -85,6 +85,11 @@
   "gui.singularitycore.tooltip.batch": "Batch: %s (×%s, %s t)",
   "gui.singularitycore.slot.speed_upgrade": "Speed Module Slot",
   "gui.singularitycore.slot.parallel_upgrade": "Parallelism Module Slot",
+  "gui.singularitycore.slot.parallel_cap_hint": "Also scales machine slot capacity (×N)",
+  "gui.singularitycore.slot.stored_cap": "Stored: %s / %s",
+  "gui.singularitycore.upgrades.title": "Modules",
+  "gui.singularitycore.upgrades.tooltip": "Upgrade Modules",
+  "gui.singularitycore.upgrades.summary": "Speed: %s | Parallel: ×%s | Slot: %s",
   "emi.category.singularitycore.alloy_smelting": "Alloy Smelter",
 
   "tooltip.singularitycore.electric_furnace_desc": "Electric smelting with speed & parallelism",

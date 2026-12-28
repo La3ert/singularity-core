@@ -54,12 +54,12 @@ public class ElectricFurnaceBlockEntity extends AbstractProcessingMachineBlockEn
                 continue;
             }
 
-            // Count matching items across all 4 input slots so T8 parallelism (x256) batches seamlessly.
+            // Count matching items across all 4 deep input slots so T8 parallelism (x256) batches seamlessly.
             int matchingCount = 0;
             for (int i = 0; i < INPUT_SLOTS; i++) {
-                ItemStack s = inputHandler.getStackInSlot(i);
-                if (!s.isEmpty() && ItemStack.isSameItemSameComponents(s, candidate)) {
-                    matchingCount += s.getCount();
+                ItemStack tmpl = inputHandler.getTemplate(i);
+                if (!tmpl.isEmpty() && ItemStack.isSameItemSameComponents(tmpl, candidate)) {
+                    matchingCount += inputHandler.getCount(i);
                 }
             }
             int ops = Math.min(matchingCount, stats.parallelCount());
@@ -82,11 +82,10 @@ public class ElectricFurnaceBlockEntity extends AbstractProcessingMachineBlockEn
         }
         int remaining = operations;
         for (int i = 0; i < INPUT_SLOTS && remaining > 0; i++) {
-            ItemStack stack = inputHandler.getStackInSlot(i);
-            if (!stack.isEmpty() && ItemStack.isSameItemSameComponents(stack, matchItem)) {
-                int take = Math.min(stack.getCount(), remaining);
-                inputHandler.extractItem(i, take, false);
-                remaining -= take;
+            ItemStack tmpl = inputHandler.getTemplate(i);
+            if (!tmpl.isEmpty() && ItemStack.isSameItemSameComponents(tmpl, matchItem)) {
+                int taken = inputHandler.shrinkInternal(i, remaining);
+                remaining -= taken;
             }
         }
         return remaining < operations;

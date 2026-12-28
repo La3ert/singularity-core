@@ -1,11 +1,15 @@
 package com.la3ert.singularitycore.machine;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import com.la3ert.singularitycore.SingularityCore;
+import com.la3ert.singularitycore.inventory.BigItemSlot;
 import com.la3ert.singularitycore.sideconfig.ISideConfigScreen;
 import com.la3ert.singularitycore.sideconfig.SideChannel;
 import com.la3ert.singularitycore.sideconfig.SideConfigDrawer;
+import com.la3ert.singularitycore.upgrade.UpgradeDrawer;
 import com.la3ert.singularitycore.util.EnergyFormat;
 
 import net.minecraft.ChatFormatting;
@@ -15,6 +19,9 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingMachineMenu> implements ISideConfigScreen {
     private static final ResourceLocation TEXTURE_FURNACE =
@@ -27,17 +34,13 @@ public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingM
     private static final int FE_BAR_W = 12;
     private static final int FE_BAR_H = 69;
 
-    private static final int PROG_X = 97;
+    private static final int PROG_X = 82;
     private static final int PROG_Y = 46;
-    private static final int PROG_W = 24;
+    private static final int PROG_W = 32;
     private static final int PROG_H = 12;
 
-    private static final int SPEED_SLOT_X = 29;
-    private static final int SPEED_SLOT_Y = 34;
-    private static final int PARALLEL_SLOT_X = 29;
-    private static final int PARALLEL_SLOT_Y = 52;
-
     private final SideConfigDrawer sideConfigDrawer;
+    private final UpgradeDrawer upgradeDrawer;
     private final ResourceLocation texture;
     private final int titleColor;
 
@@ -56,6 +59,31 @@ public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingM
                 ch -> ch == SideChannel.ITEM,
                 ch -> ch == SideChannel.ITEM
         );
+        this.upgradeDrawer = new UpgradeDrawer(
+                menu::getSpeedTier,
+                menu::getParallelTier,
+                () -> menu.getSlot(ProcessingMachineMenu.SPEED_SLOT).hasItem(),
+                () -> menu.getSlot(ProcessingMachineMenu.PARALLEL_SLOT).hasItem(),
+                menu::setUpgradesOpen
+        );
+    }
+
+    private int getSideConfigX() {
+        return this.leftPos + this.imageWidth;
+    }
+
+    private int getSideConfigY() {
+        return this.topPos + 6;
+    }
+
+    private int getUpgradeX() {
+        return this.leftPos + ProcessingMachineMenu.UPGRADE_DRAWER_X;
+    }
+
+    private int getUpgradeY() {
+        return sideConfigDrawer.isExpanded()
+                ? this.topPos + 140
+                : this.topPos + ProcessingMachineMenu.UPGRADE_DRAWER_Y;
     }
 
     @Override
@@ -85,7 +113,47 @@ public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingM
             }
         }
 
-        sideConfigDrawer.render(guiGraphics, this.font, x + this.imageWidth, y + 6, mouseX, mouseY);
+        sideConfigDrawer.render(guiGraphics, this.font, getSideConfigX(), getSideConfigY(), mouseX, mouseY);
+        upgradeDrawer.render(guiGraphics, this.font, getUpgradeX(), getUpgradeY(), mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderSlotContents(GuiGraphics guiGraphics, ItemStack itemstack, Slot slot, @Nullable String countString) {
+        if (slot instanceof BigItemSlot bigSlot) {
+            super.renderSlotContents(guiGraphics, itemstack, slot, "");
+            int count = bigSlot.getActualCount();
+            if (count > 1) {
+                String label = UpgradeDrawer.formatCompact(count);
+                float scale = count >= 100 ? 0.65F : 1.0F;
+                guiGraphics.pose().pushPose();
+                guiGraphics.pose().translate(0.0F, 0.0F, 200.0F);
+                if (scale < 1.0F) {
+                    guiGraphics.pose().scale(scale, scale, 1.0F);
+                    int tx = Math.round((slot.x + 17) / scale) - this.font.width(label);
+                    int ty = Math.round((slot.y + 17) / scale) - this.font.lineHeight;
+                    guiGraphics.drawString(this.font, label, tx, ty, 0xFFFFFF, true);
+                } else {
+                    guiGraphics.drawString(this.font, label,
+                            slot.x + 17 - this.font.width(label), slot.y + 9, 0xFFFFFF, true);
+                }
+                guiGraphics.pose().popPose();
+            }
+            return;
+        }
+        super.renderSlotContents(guiGraphics, itemstack, slot, countString);
+    }
+
+    @Override
+    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        List<Component> lines = new ArrayList<>(super.getTooltipFromContainerItem(stack));
+        if (this.hoveredSlot instanceof BigItemSlot bigSlot && bigSlot.hasItem()) {
+            int count = bigSlot.getActualCount();
+            int cap = bigSlot.getCapacityForCurrent();
+            lines.add(Component.translatable("gui.singularitycore.slot.stored_cap",
+                            formatWithSpaces(count), formatWithSpaces(cap))
+                    .withStyle(ChatFormatting.AQUA));
+        }
+        return lines;
     }
 
     @Override
@@ -95,27 +163,33 @@ public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingM
         int status = menu.getStatus();
         long fePerTick = menu.getFePerTick();
 
-        // Line 1 of telemetry panel (y=79): live FE/t or status warning
+        // Line 1 of telemetry panel (y=79): live FE/t or status warning + right-aligned slot cap
+        Component statusText;
+        int statusColor;
         if (status == AbstractProcessingMachineBlockEntity.STATUS_NO_ENERGY) {
-            guiGraphics.drawString(this.font,
-                    Component.translatable("gui.singularitycore.status.no_energy"),
-                    32, 79, 0xF87171, false);
+            statusText = Component.translatable("gui.singularitycore.status.no_energy");
+            statusColor = 0xF87171;
         } else if (status == AbstractProcessingMachineBlockEntity.STATUS_OUTPUT_FULL) {
-            guiGraphics.drawString(this.font,
-                    Component.translatable("gui.singularitycore.status.output_full"),
-                    32, 79, 0xFBBF24, false);
+            statusText = Component.translatable("gui.singularitycore.status.output_full");
+            statusColor = 0xFBBF24;
         } else if (status == AbstractProcessingMachineBlockEntity.STATUS_ACTIVE) {
-            guiGraphics.drawString(this.font,
-                    EnergyFormat.formatRate(fePerTick),
-                    32, 79, 0x38BDF8, false);
+            statusText = Component.literal(EnergyFormat.formatRate(fePerTick));
+            statusColor = 0x38BDF8;
         } else {
-            guiGraphics.drawString(this.font,
-                    Component.translatable("gui.singularitycore.status.idle"),
-                    32, 79, 0x64748B, false);
+            statusText = Component.translatable("gui.singularitycore.status.idle");
+            statusColor = 0x64748B;
+        }
+        guiGraphics.drawString(this.font, statusText, 32, 79, statusColor, false);
+
+        int parallel = Math.max(1, menu.getActiveParallel());
+        String capBadge = UpgradeDrawer.formatCompact(menu.getSlotCapacityDefault()) + "/sl";
+        int capX = 164 - this.font.width(capBadge);
+        if (32 + this.font.width(statusText) + 6 <= capX) {
+            guiGraphics.drawString(this.font, capBadge, capX, 79,
+                    menu.getParallelTier() > 0 ? 0xFBBF24 : 0x64748B, false);
         }
 
         // Line 2 of telemetry panel (y=91): parallelism & speed / recipe duration
-        int parallel = Math.max(1, menu.getActiveParallel());
         int ticks = menu.getActiveTicks();
         String infoLine;
         if (ticks > 0) {
@@ -135,7 +209,8 @@ public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingM
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
-        sideConfigDrawer.renderTooltip(guiGraphics, this.font, this.leftPos + this.imageWidth, this.topPos + 6, mouseX, mouseY);
+        sideConfigDrawer.renderTooltip(guiGraphics, this.font, getSideConfigX(), getSideConfigY(), mouseX, mouseY);
+        upgradeDrawer.renderTooltip(guiGraphics, this.font, getUpgradeX(), getUpgradeY(), mouseX, mouseY);
 
         // Energy bar tooltip
         if (isHovering(FE_BAR_X - 1, FE_BAR_Y - 1, FE_BAR_W + 2, FE_BAR_H + 2, mouseX, mouseY)) {
@@ -162,36 +237,36 @@ public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingM
                             .withStyle(ChatFormatting.GRAY)
             );
             guiGraphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
-            return;
-        }
-
-        // Empty upgrade slot hints
-        if (!menu.getSlot(ProcessingMachineMenu.SPEED_SLOT).hasItem()
-                && isHovering(SPEED_SLOT_X, SPEED_SLOT_Y, 16, 16, mouseX, mouseY)) {
-            guiGraphics.renderComponentTooltip(this.font,
-                    List.of(Component.translatable("gui.singularitycore.slot.speed_upgrade").withStyle(ChatFormatting.AQUA)),
-                    mouseX, mouseY);
-            return;
-        }
-        if (!menu.getSlot(ProcessingMachineMenu.PARALLEL_SLOT).hasItem()
-                && isHovering(PARALLEL_SLOT_X, PARALLEL_SLOT_Y, 16, 16, mouseX, mouseY)) {
-            guiGraphics.renderComponentTooltip(this.font,
-                    List.of(Component.translatable("gui.singularitycore.slot.parallel_upgrade").withStyle(ChatFormatting.GREEN)),
-                    mouseX, mouseY);
         }
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (sideConfigDrawer.mouseClicked(this.leftPos + this.imageWidth, this.topPos + 6, mouseX, mouseY, button)) {
+        boolean sideWasOpen = sideConfigDrawer.isExpanded();
+        if (sideConfigDrawer.mouseClicked(getSideConfigX(), getSideConfigY(), mouseX, mouseY, button)) {
+            if (!sideWasOpen && sideConfigDrawer.isExpanded()) {
+                upgradeDrawer.setExpanded(false);
+            }
             return true;
         }
+
+        boolean upgWasOpen = upgradeDrawer.isExpanded();
+        if (upgradeDrawer.mouseClicked(getUpgradeX(), getUpgradeY(), mouseX, mouseY, button)) {
+            if (!upgWasOpen && upgradeDrawer.isExpanded()) {
+                sideConfigDrawer.setExpanded(false);
+            }
+            return true;
+        }
+
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
-        if (sideConfigDrawer.isMouseOver(guiLeft + this.imageWidth, guiTop + 6, mouseX, mouseY)) {
+        if (sideConfigDrawer.isMouseOver(getSideConfigX(), getSideConfigY(), mouseX, mouseY)) {
+            return false;
+        }
+        if (upgradeDrawer.isMouseOver(getUpgradeX(), getUpgradeY(), mouseX, mouseY)) {
             return false;
         }
         return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton);
@@ -199,6 +274,13 @@ public class ProcessingMachineScreen extends AbstractContainerScreen<ProcessingM
 
     @Override
     public List<Rect2i> getSideConfigExtraAreas() {
-        return List.of(sideConfigDrawer.getBounds(this.leftPos + this.imageWidth, this.topPos + 6));
+        return List.of(
+                sideConfigDrawer.getBounds(getSideConfigX(), getSideConfigY()),
+                upgradeDrawer.getBounds(getUpgradeX(), getUpgradeY())
+        );
+    }
+
+    private static String formatWithSpaces(int value) {
+        return String.format(Locale.ROOT, "%,d", value).replace(',', ' ');
     }
 }

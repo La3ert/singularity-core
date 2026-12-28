@@ -85,6 +85,11 @@
   "gui.singularitycore.tooltip.batch": "Пакет: %s (×%s, %s тик.)",
   "gui.singularitycore.slot.speed_upgrade": "Слот модуля ускорения",
   "gui.singularitycore.slot.parallel_upgrade": "Слот модуля параллельности",
+  "gui.singularitycore.slot.parallel_cap_hint": "Также увеличивает вместимость слотов (×N)",
+  "gui.singularitycore.slot.stored_cap": "В слоте: %s / %s",
+  "gui.singularitycore.upgrades.title": "Модули",
+  "gui.singularitycore.upgrades.tooltip": "Модули улучшений",
+  "gui.singularitycore.upgrades.summary": "Скорость: %s | Паралл.: ×%s | Слот: %s",
   "emi.category.singularitycore.alloy_smelting": "Плавильня сплавов",
 
   "tooltip.singularitycore.electric_furnace_desc": "Электрическая переплавка с модулями",

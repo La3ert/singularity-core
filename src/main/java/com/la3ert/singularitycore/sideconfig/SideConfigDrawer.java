@@ -92,6 +92,10 @@ public class SideConfigDrawer {
         return expanded;
     }
 
+    public void setExpanded(boolean expanded) {
+        this.expanded = expanded;
+    }
+
     public boolean isMouseOver(int x, int y, double mouseX, double mouseY) {
         int w = expanded ? DRAWER_W : TAB_W;
         int h = expanded ? DRAWER_H : TAB_H;

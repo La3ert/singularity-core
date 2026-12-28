@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.la3ert.singularitycore.energy.LongEnergyBuffer;
+import com.la3ert.singularitycore.inventory.BigItemHandler;
 import com.la3ert.singularitycore.sideconfig.ISideConfigurable;
 import com.la3ert.singularitycore.sideconfig.MachineSideConfig;
 import com.la3ert.singularitycore.sideconfig.RelativeSide;
@@ -34,7 +35,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -45,7 +45,7 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
 
     public static final int INPUT_SLOTS = 4;
     public static final int OUTPUT_SLOTS = 4;
-    public static final int DATA_COUNT = 28;
+    public static final int DATA_COUNT = 36;
 
     public static final int STATUS_IDLE = 0;
     public static final int STATUS_ACTIVE = 1;
@@ -61,30 +61,22 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     protected final MachineSideConfig sideConfig = MachineSideConfig.processingMachineDefault();
     protected final UpgradeInventory upgradeInventory = new UpgradeInventory(this::onUpgradesChanged);
 
-    protected final ItemStackHandler inputHandler = new ItemStackHandler(INPUT_SLOTS) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return canAcceptInput(stack);
-        }
+    protected final BigItemHandler inputHandler = new BigItemHandler(
+            INPUT_SLOTS,
+            () -> getUpgradeStats().parallelCount(),
+            (slot, stack) -> canAcceptInput(stack),
+            () -> {
+                onInputsChanged();
+                setChanged();
+            }
+    );
 
-        @Override
-        protected void onContentsChanged(int slot) {
-            onInputsChanged();
-            setChanged();
-        }
-    };
-
-    protected final ItemStackHandler outputHandler = new ItemStackHandler(OUTPUT_SLOTS) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
+    protected final BigItemHandler outputHandler = new BigItemHandler(
+            OUTPUT_SLOTS,
+            () -> getUpgradeStats().parallelCount(),
+            (slot, stack) -> false,
+            this::setChanged
+    );
 
     private final IItemHandler automationInputHandler = new IItemHandler() {
         @Override
@@ -229,6 +221,8 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
                 case 27 -> currentBatchEnergy > 0L
                         ? (int) Math.min(1000L, Math.max(0L, Math.round((double) progressEnergy * 1000.0 / (double) currentBatchEnergy)))
                         : 0;
+                case 28, 29, 30, 31 -> clampU16(inputHandler.getCount(index - 28));
+                case 32, 33, 34, 35 -> clampU16(outputHandler.getCount(index - 32));
                 default -> 0;
             };
         }
@@ -263,11 +257,11 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
 
     protected abstract String getMachineTranslationKey();
 
-    public ItemStackHandler getInputHandler() {
+    public BigItemHandler getInputHandler() {
         return inputHandler;
     }
 
-    public ItemStackHandler getOutputHandler() {
+    public BigItemHandler getOutputHandler() {
         return outputHandler;
     }
 
@@ -330,8 +324,8 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
             BlockState state,
             AbstractProcessingMachineBlockEntity be
     ) {
-        // Auto-pull valid inputs every 5 ticks when enabled.
-        if (be.sideConfig.isItemAutoInput() && Math.floorMod(level.getGameTime() + pos.asLong(), 5L) == 0L) {
+        // Auto-pull valid inputs every 2 ticks when enabled so high-parallel slots stay fed.
+        if (be.sideConfig.isItemAutoInput() && Math.floorMod(level.getGameTime() + pos.asLong(), 2L) == 0L) {
             be.pullInputs(level, pos);
         }
 
@@ -428,44 +422,12 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
 
     protected int countOutputCapacity(ItemStack prototype, int maxOps) {
         int perOp = Math.max(1, prototype.getCount());
-        int maxStack = prototype.getMaxStackSize();
-        long totalSpace = 0L;
-        for (int i = 0; i < outputHandler.getSlots(); i++) {
-            ItemStack existing = outputHandler.getStackInSlot(i);
-            if (existing.isEmpty()) {
-                totalSpace += maxStack;
-            } else if (ItemStack.isSameItemSameComponents(existing, prototype)) {
-                totalSpace += Math.max(0, maxStack - existing.getCount());
-            }
-        }
-        return (int) Math.min(maxOps, totalSpace / perOp);
+        int space = outputHandler.countAvailableSpace(prototype);
+        return Math.min(maxOps, space / perOp);
     }
 
     protected void insertResultIntoOutput(ItemStack prototype, int totalCount) {
-        int remaining = totalCount;
-        int maxStack = prototype.getMaxStackSize();
-
-        for (int i = 0; i < outputHandler.getSlots() && remaining > 0; i++) {
-            ItemStack existing = outputHandler.getStackInSlot(i);
-            if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, prototype)) {
-                int space = maxStack - existing.getCount();
-                if (space > 0) {
-                    int move = Math.min(space, remaining);
-                    existing.grow(move);
-                    outputHandler.setStackInSlot(i, existing);
-                    remaining -= move;
-                }
-            }
-        }
-
-        for (int i = 0; i < outputHandler.getSlots() && remaining > 0; i++) {
-            ItemStack existing = outputHandler.getStackInSlot(i);
-            if (existing.isEmpty()) {
-                int move = Math.min(maxStack, remaining);
-                outputHandler.setStackInSlot(i, prototype.copyWithCount(move));
-                remaining -= move;
-            }
-        }
+        outputHandler.insertStackedInternal(prototype, totalCount);
     }
 
     protected List<ItemStack> snapshotInputs() {
@@ -477,16 +439,12 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     }
 
     private boolean hasAnyOutput() {
-        for (int i = 0; i < OUTPUT_SLOTS; i++) {
-            if (!outputHandler.getStackInSlot(i).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
+        return !outputHandler.isEmpty();
     }
 
     private void pullInputs(Level level, BlockPos pos) {
         Direction facing = getFrontFacing();
+        int movedStacks = 0;
         for (RelativeSide rel : RelativeSide.values()) {
             if (!sideConfig.getItemMode(rel).allowsInput()) {
                 continue;
@@ -496,12 +454,13 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
             if (source == null) {
                 continue;
             }
-            for (int slot = 0; slot < source.getSlots(); slot++) {
+            for (int slot = 0; slot < source.getSlots() && movedStacks < 4; slot++) {
                 ItemStack candidate = source.getStackInSlot(slot);
                 if (candidate.isEmpty() || !canAcceptInput(candidate)) {
                     continue;
                 }
-                ItemStack simExtract = source.extractItem(slot, candidate.getCount(), true);
+                int pullReq = Math.min(candidate.getCount(), Math.max(1, candidate.getMaxStackSize()));
+                ItemStack simExtract = source.extractItem(slot, pullReq, true);
                 if (simExtract.isEmpty()) {
                     continue;
                 }
@@ -510,16 +469,20 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
                 if (canMove > 0) {
                     ItemStack extracted = source.extractItem(slot, canMove, false);
                     if (!extracted.isEmpty()) {
-                        ItemHandlerHelper.insertItemStacked(inputHandler, extracted, false);
-                        return;
+                        inputHandler.insertStackedValidated(extracted, extracted.getCount());
+                        movedStacks++;
                     }
                 }
+            }
+            if (movedStacks >= 4) {
+                return;
             }
         }
     }
 
     private void pushOutputs(Level level, BlockPos pos) {
         Direction facing = getFrontFacing();
+        int pushedStacks = 0;
         for (RelativeSide rel : RelativeSide.values()) {
             if (!sideConfig.getItemMode(rel).allowsOutput()) {
                 continue;
@@ -529,35 +492,30 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
             if (target == null) {
                 continue;
             }
-            for (int slot = 0; slot < OUTPUT_SLOTS; slot++) {
-                ItemStack stack = outputHandler.getStackInSlot(slot);
-                if (stack.isEmpty()) {
-                    continue;
-                }
-                ItemStack leftover = ItemHandlerHelper.insertItemStacked(target, stack.copy(), false);
-                if (leftover.getCount() != stack.getCount()) {
-                    outputHandler.setStackInSlot(slot, leftover);
+            for (int slot = 0; slot < OUTPUT_SLOTS && pushedStacks < 8; slot++) {
+                while (outputHandler.getCount(slot) > 0 && pushedStacks < 8) {
+                    ItemStack chunk = outputHandler.extractItem(slot, 64, true);
+                    if (chunk.isEmpty()) {
+                        break;
+                    }
+                    ItemStack leftover = ItemHandlerHelper.insertItemStacked(target, chunk.copy(), false);
+                    int moved = chunk.getCount() - leftover.getCount();
+                    if (moved <= 0) {
+                        break;
+                    }
+                    outputHandler.shrinkInternal(slot, moved);
+                    pushedStacks++;
                 }
             }
-            if (!hasAnyOutput()) {
+            if (!hasAnyOutput() || pushedStacks >= 8) {
                 return;
             }
         }
     }
 
     public void dropContents(Level level, BlockPos pos) {
-        for (int i = 0; i < INPUT_SLOTS; i++) {
-            ItemStack s = inputHandler.getStackInSlot(i);
-            if (!s.isEmpty()) {
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), s);
-            }
-        }
-        for (int i = 0; i < OUTPUT_SLOTS; i++) {
-            ItemStack s = outputHandler.getStackInSlot(i);
-            if (!s.isEmpty()) {
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), s);
-            }
-        }
+        inputHandler.dropAll(level, pos);
+        outputHandler.dropAll(level, pos);
         for (int i = 0; i < UpgradeInventory.SLOT_COUNT; i++) {
             ItemStack s = upgradeInventory.getStackInSlot(i);
             if (!s.isEmpty()) {
@@ -623,8 +581,8 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.put("Inputs", inputHandler.serializeNBT(registries));
-        tag.put("Outputs", outputHandler.serializeNBT(registries));
+        tag.put("Inputs", inputHandler.save(registries));
+        tag.put("Outputs", outputHandler.save(registries));
         tag.put("Upgrades", upgradeInventory.serializeNBT(registries));
         tag.putLong("Energy", energyBuffer.getLongEnergyStored());
         tag.putLong("ProgressEnergy", progressEnergy);
@@ -635,14 +593,14 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("Inputs")) {
-            inputHandler.deserializeNBT(registries, tag.getCompound("Inputs"));
-        }
-        if (tag.contains("Outputs")) {
-            outputHandler.deserializeNBT(registries, tag.getCompound("Outputs"));
-        }
         if (tag.contains("Upgrades")) {
             upgradeInventory.deserializeNBT(registries, tag.getCompound("Upgrades"));
+        }
+        if (tag.contains("Inputs")) {
+            inputHandler.load(registries, tag.getCompound("Inputs"));
+        }
+        if (tag.contains("Outputs")) {
+            outputHandler.load(registries, tag.getCompound("Outputs"));
         }
         if (tag.contains("Energy")) {
             energyBuffer.setLongEnergyStored(tag.getLong("Energy"));

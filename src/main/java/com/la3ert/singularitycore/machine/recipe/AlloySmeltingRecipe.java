@@ -2,6 +2,7 @@ package com.la3ert.singularitycore.machine.recipe;
 
 import java.util.List;
 
+import com.la3ert.singularitycore.inventory.BigItemHandler;
 import com.la3ert.singularitycore.registry.ModRecipes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -115,6 +116,34 @@ public record AlloySmeltingRecipe(
                 int diff = initial[s] - avail[s];
                 if (diff > 0) {
                     handler.extractItem(s, diff, false);
+                }
+            }
+        }
+        return consumedOps;
+    }
+
+    public int consumeOperations(BigItemHandler handler, int slotCount, int operations) {
+        if (operations <= 0) {
+            return 0;
+        }
+        List<ItemStack> items = new java.util.ArrayList<>(slotCount);
+        int[] avail = new int[slotCount];
+        int[] initial = new int[slotCount];
+        for (int s = 0; s < slotCount; s++) {
+            ItemStack stack = handler.getStackInSlot(s);
+            items.add(stack);
+            avail[s] = stack.getCount();
+            initial[s] = stack.getCount();
+        }
+        int consumedOps = 0;
+        while (consumedOps < operations && canConsumeAll(items, avail, 0)) {
+            consumedOps++;
+        }
+        if (consumedOps > 0) {
+            for (int s = 0; s < slotCount; s++) {
+                int diff = initial[s] - avail[s];
+                if (diff > 0) {
+                    handler.shrinkInternal(s, diff);
                 }
             }
         }
