@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/steel"
+      }
+    }
+  ],
+  "type": "singularitycore:pressing",
+  "template": {
+    "item": "singularitycore:gear_die"
+  },
+  "input": {
+    "tag": "c:ingots/steel",
+    "count": 4
+  },
+  "result": {
+    "id": "singularitycore:steel_gear",
+    "count": 1
+  },
+  "energy": 8000,
+  "time": 120
+}

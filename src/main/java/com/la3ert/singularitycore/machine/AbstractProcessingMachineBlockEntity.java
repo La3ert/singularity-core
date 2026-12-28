@@ -51,6 +51,7 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     public static final int STATUS_ACTIVE = 1;
     public static final int STATUS_NO_ENERGY = 2;
     public static final int STATUS_OUTPUT_FULL = 3;
+    public static final int STATUS_NO_TEMPLATE = 4;
 
     private static final long MIN_BUFFER_CAPACITY = 1_000_000L;
     private static final List<SideMode> ALLOWED_ITEM_MODES =
@@ -60,28 +61,15 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
 
     protected final MachineSideConfig sideConfig = MachineSideConfig.processingMachineDefault();
     protected final UpgradeInventory upgradeInventory = new UpgradeInventory(this::onUpgradesChanged);
-
-    protected final BigItemHandler inputHandler = new BigItemHandler(
-            INPUT_SLOTS,
-            () -> getUpgradeStats().parallelCount(),
-            (slot, stack) -> canAcceptInput(stack),
-            () -> {
-                onInputsChanged();
-                setChanged();
-            }
-    );
-
-    protected final BigItemHandler outputHandler = new BigItemHandler(
-            OUTPUT_SLOTS,
-            () -> getUpgradeStats().parallelCount(),
-            (slot, stack) -> false,
-            this::setChanged
-    );
+    protected final int inputSlotCount;
+    protected final int outputSlotCount;
+    protected final BigItemHandler inputHandler;
+    protected final BigItemHandler outputHandler;
 
     private final IItemHandler automationInputHandler = new IItemHandler() {
         @Override
         public int getSlots() {
-            return INPUT_SLOTS;
+            return inputSlotCount;
         }
 
         @Override
@@ -113,7 +101,7 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     private final IItemHandler automationOutputHandler = new IItemHandler() {
         @Override
         public int getSlots() {
-            return OUTPUT_SLOTS;
+            return outputSlotCount;
         }
 
         @Override
@@ -145,38 +133,38 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     private final IItemHandler combinedAutomationHandler = new IItemHandler() {
         @Override
         public int getSlots() {
-            return INPUT_SLOTS + OUTPUT_SLOTS;
+            return inputSlotCount + outputSlotCount;
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return slot < INPUT_SLOTS
+            return slot < inputSlotCount
                     ? inputHandler.getStackInSlot(slot)
-                    : outputHandler.getStackInSlot(slot - INPUT_SLOTS);
+                    : outputHandler.getStackInSlot(slot - inputSlotCount);
         }
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < INPUT_SLOTS ? inputHandler.insertItem(slot, stack, simulate) : stack;
+            return slot < inputSlotCount ? inputHandler.insertItem(slot, stack, simulate) : stack;
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot < INPUT_SLOTS
+            return slot < inputSlotCount
                     ? ItemStack.EMPTY
-                    : outputHandler.extractItem(slot - INPUT_SLOTS, amount, simulate);
+                    : outputHandler.extractItem(slot - inputSlotCount, amount, simulate);
         }
 
         @Override
         public int getSlotLimit(int slot) {
-            return slot < INPUT_SLOTS
+            return slot < inputSlotCount
                     ? inputHandler.getSlotLimit(slot)
-                    : outputHandler.getSlotLimit(slot - INPUT_SLOTS);
+                    : outputHandler.getSlotLimit(slot - inputSlotCount);
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < INPUT_SLOTS && inputHandler.isItemValid(slot, stack);
+            return slot < inputSlotCount && inputHandler.isItemValid(slot, stack);
         }
     };
 
@@ -221,8 +209,8 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
                 case 27 -> currentBatchEnergy > 0L
                         ? (int) Math.min(1000L, Math.max(0L, Math.round((double) progressEnergy * 1000.0 / (double) currentBatchEnergy)))
                         : 0;
-                case 28, 29, 30, 31 -> clampU16(inputHandler.getCount(index - 28));
-                case 32, 33, 34, 35 -> clampU16(outputHandler.getCount(index - 32));
+                case 28, 29, 30, 31 -> (index - 28) < inputSlotCount ? clampU16(inputHandler.getCount(index - 28)) : 0;
+                case 32, 33, 34, 35 -> (index - 32) < outputSlotCount ? clampU16(outputHandler.getCount(index - 32)) : 0;
                 default -> 0;
             };
         }
@@ -237,7 +225,34 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     };
 
     protected AbstractProcessingMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        this(type, pos, state, INPUT_SLOTS, OUTPUT_SLOTS);
+    }
+
+    protected AbstractProcessingMachineBlockEntity(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state,
+            int inputSlotCount,
+            int outputSlotCount
+    ) {
         super(type, pos, state);
+        this.inputSlotCount = inputSlotCount;
+        this.outputSlotCount = outputSlotCount;
+        this.inputHandler = new BigItemHandler(
+                inputSlotCount,
+                () -> getUpgradeStats().parallelCount(),
+                (slot, stack) -> canAcceptInput(stack),
+                () -> {
+                    onInputsChanged();
+                    setChanged();
+                }
+        );
+        this.outputHandler = new BigItemHandler(
+                outputSlotCount,
+                () -> getUpgradeStats().parallelCount(),
+                (slot, stack) -> false,
+                this::setChanged
+        );
     }
 
     protected record ActiveBatch(
@@ -302,8 +317,18 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
         return Math.max(MIN_BUFFER_CAPACITY, batchCap);
     }
 
-    private void onInputsChanged() {
+    protected void onInputsChanged() {
         inputDirty = true;
+    }
+
+    protected void resetProgress() {
+        progressEnergy = 0L;
+        inputDirty = true;
+        setChanged();
+    }
+
+    protected int getIdleStatus() {
+        return STATUS_IDLE;
     }
 
     private void onUpgradesChanged() {
@@ -343,7 +368,7 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
             be.currentBatchEnergy = 0L;
             be.currentParallel = stats.parallelCount();
             be.currentTicks = 0;
-            be.status = STATUS_IDLE;
+            be.status = be.getIdleStatus();
             be.inputDirty = false;
             be.updateActiveState(level, pos, state, false);
             return;
@@ -431,8 +456,8 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
     }
 
     protected List<ItemStack> snapshotInputs() {
-        List<ItemStack> list = new ArrayList<>(INPUT_SLOTS);
-        for (int i = 0; i < INPUT_SLOTS; i++) {
+        List<ItemStack> list = new ArrayList<>(inputSlotCount);
+        for (int i = 0; i < inputSlotCount; i++) {
             list.add(inputHandler.getStackInSlot(i));
         }
         return list;
@@ -492,7 +517,7 @@ public abstract class AbstractProcessingMachineBlockEntity extends BlockEntity
             if (target == null) {
                 continue;
             }
-            for (int slot = 0; slot < OUTPUT_SLOTS && pushedStacks < 8; slot++) {
+            for (int slot = 0; slot < outputSlotCount && pushedStacks < 8; slot++) {
                 while (outputHandler.getCount(slot) > 0 && pushedStacks < 8) {
                     ItemStack chunk = outputHandler.extractItem(slot, 64, true);
                     if (chunk.isEmpty()) {

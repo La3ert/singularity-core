@@ -4,6 +4,7 @@ import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.machine.recipe.AlloySmeltingRecipe;
 import com.la3ert.singularitycore.machine.recipe.SingularityAlloyingRecipe;
 import com.la3ert.singularitycore.machine.recipe.SingularitySynthesisRecipe;
+import com.la3ert.singularitycore.machine.recipe.PressingRecipe;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -37,6 +38,12 @@ public final class ModRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SingularityAlloyingRecipe>> SINGULARITY_ALLOYING_SERIALIZER =
             RECIPE_SERIALIZERS.register("singularity_alloying", SingularityAlloyingRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<PressingRecipe>> PRESSING =
+            RECIPE_TYPES.register("pressing", () -> RecipeType.simple(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "pressing")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("pressing", PressingRecipe.Serializer::new);
 
     private ModRecipes() {}
 }

@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.la3ert.singularitycore.compat.AlmostUnifiedCompat;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterTier;
 import com.la3ert.singularitycore.matter.SingularityAlloyTier;
@@ -49,6 +50,17 @@ public class SingularityCore {
                         output.accept(ModItems.ALLOY_SMELTER_ITEM.get());
                         output.accept(ModItems.SINGULARITY_SYNTHESIZER_ITEM.get());
                         output.accept(ModItems.SINGULARITY_ALLOY_SMELTER_ITEM.get());
+                        output.accept(ModItems.INDUSTRIAL_PRESS_ITEM.get());
+                        output.accept(ModItems.PLATE_DIE.get());
+                        output.accept(ModItems.GEAR_DIE.get());
+                        output.accept(ModItems.IRON_PLATE.get());
+                        output.accept(ModItems.COPPER_PLATE.get());
+                        output.accept(ModItems.GOLD_PLATE.get());
+                        output.accept(ModItems.STEEL_PLATE.get());
+                        output.accept(ModItems.IRON_GEAR.get());
+                        output.accept(ModItems.COPPER_GEAR.get());
+                        output.accept(ModItems.GOLD_GEAR.get());
+                        output.accept(ModItems.STEEL_GEAR.get());
                         for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
                             output.accept(ModItems.MATTER_GENERATOR_ITEMS.get(tier).get());
                         }
@@ -106,6 +118,7 @@ public class SingularityCore {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        AlmostUnifiedCompat.ensureDefaultPriorities();
         LOGGER.info("Singularity Core initialized (solarAggregatorEarthEfficiency={})",
                 Config.SOLAR_AGGREGATOR_EARTH_EFFICIENCY.getAsDouble());
     }
@@ -174,6 +187,16 @@ public class SingularityCore {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.SINGULARITY_ALLOY_SMELTER.get(),
+                (be, side) -> be.getItemHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.INDUSTRIAL_PRESS.get(),
+                (be, side) -> be.getEnergyStorageForSide(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.INDUSTRIAL_PRESS.get(),
                 (be, side) -> be.getItemHandlerForSide(side)
         );
         event.registerBlockEntity(

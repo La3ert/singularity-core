@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "singularitycore:matter_generator_basic",
     "singularitycore:matter_generator_advanced",
@@ -16,6 +17,7 @@
     "singularitycore:electric_furnace",
     "singularitycore:alloy_smelter",
     "singularitycore:singularity_synthesizer",
-    "singularitycore:singularity_alloy_smelter"
+    "singularitycore:singularity_alloy_smelter",
+    "singularitycore:industrial_press"
   ]
 }

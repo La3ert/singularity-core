@@ -15,6 +15,7 @@
     "singularitycore:solar_panel_t8",
     "singularitycore:electric_furnace",
     "singularitycore:alloy_smelter",
+    "singularitycore:industrial_press",
     "singularitycore:galvanic_cell"
   ]
 }

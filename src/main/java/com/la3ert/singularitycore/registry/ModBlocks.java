@@ -10,6 +10,7 @@ import com.la3ert.singularitycore.machine.AlloySmelterBlock;
 import com.la3ert.singularitycore.machine.ElectricFurnaceBlock;
 import com.la3ert.singularitycore.machine.SingularityAlloySmelterBlock;
 import com.la3ert.singularitycore.machine.SingularitySynthesizerBlock;
+import com.la3ert.singularitycore.machine.IndustrialPressBlock;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlock;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.solar.SolarAggregatorBlock;
@@ -82,6 +83,17 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.METAL)
                             .lightLevel(state -> state.getValue(AbstractProcessingMachineBlock.ACTIVE) ? 10 : 0)
+            )
+    );
+    public static final DeferredBlock<IndustrialPressBlock> INDUSTRIAL_PRESS = BLOCKS.register(
+            "industrial_press",
+            () -> new IndustrialPressBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.5f, 6.0f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> state.getValue(AbstractProcessingMachineBlock.ACTIVE) ? 8 : 0)
             )
     );
     public static final DeferredBlock<GalvanicCellBlock> GALVANIC_CELL = BLOCKS.register(

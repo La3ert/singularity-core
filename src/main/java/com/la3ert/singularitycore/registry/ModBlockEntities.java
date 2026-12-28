@@ -6,6 +6,7 @@ import com.la3ert.singularitycore.machine.AlloySmelterBlockEntity;
 import com.la3ert.singularitycore.machine.ElectricFurnaceBlockEntity;
 import com.la3ert.singularitycore.machine.SingularityAlloySmelterBlockEntity;
 import com.la3ert.singularitycore.machine.SingularitySynthesizerBlockEntity;
+import com.la3ert.singularitycore.machine.IndustrialPressBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorBlockEntity;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.solar.SolarAggregatorBlockEntity;
@@ -71,6 +72,12 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("singularity_alloy_smelter", () -> BlockEntityType.Builder.of(
                     SingularityAlloySmelterBlockEntity::new,
                     ModBlocks.SINGULARITY_ALLOY_SMELTER.get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IndustrialPressBlockEntity>> INDUSTRIAL_PRESS =
+            BLOCK_ENTITIES.register("industrial_press", () -> BlockEntityType.Builder.of(
+                    IndustrialPressBlockEntity::new,
+                    ModBlocks.INDUSTRIAL_PRESS.get()
             ).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GalvanicCellBlockEntity>> GALVANIC_CELL =

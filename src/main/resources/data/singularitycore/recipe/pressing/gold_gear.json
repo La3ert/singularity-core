@@ -1,0 +1,16 @@
+{
+  "type": "singularitycore:pressing",
+  "template": {
+    "item": "singularitycore:gear_die"
+  },
+  "input": {
+    "tag": "c:ingots/gold",
+    "count": 4
+  },
+  "result": {
+    "id": "singularitycore:gold_gear",
+    "count": 1
+  },
+  "energy": 6000,
+  "time": 100
+}

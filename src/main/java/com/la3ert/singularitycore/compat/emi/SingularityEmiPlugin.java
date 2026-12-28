@@ -2,6 +2,7 @@ package com.la3ert.singularitycore.compat.emi;
 
 import com.la3ert.singularitycore.SingularityCore;
 import com.la3ert.singularitycore.machine.recipe.AlloySmeltingRecipe;
+import com.la3ert.singularitycore.machine.recipe.PressingRecipe;
 import com.la3ert.singularitycore.registry.ModItems;
 import com.la3ert.singularitycore.registry.ModRecipes;
 import com.la3ert.singularitycore.sideconfig.ISideConfigScreen;
@@ -23,6 +24,10 @@ public class SingularityEmiPlugin implements EmiPlugin {
             ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "alloy_smelting"),
             EmiStack.of(ModItems.ALLOY_SMELTER_ITEM.get())
     );
+    public static final EmiRecipeCategory PRESSING_CATEGORY = new EmiRecipeCategory(
+            ResourceLocation.fromNamespaceAndPath(SingularityCore.MOD_ID, "pressing"),
+            EmiStack.of(ModItems.INDUSTRIAL_PRESS_ITEM.get())
+    );
 
     public SingularityEmiPlugin() {}
 
@@ -42,6 +47,12 @@ public class SingularityEmiPlugin implements EmiPlugin {
         registry.addWorkstation(ALLOY_SMELTING_CATEGORY, EmiStack.of(ModItems.ALLOY_SMELTER_ITEM.get()));
         for (RecipeHolder<AlloySmeltingRecipe> holder : registry.getRecipeManager().getAllRecipesFor(ModRecipes.ALLOY_SMELTING.get())) {
             registry.addRecipe(new AlloySmeltingEmiRecipe(ALLOY_SMELTING_CATEGORY, holder));
+        }
+
+        registry.addCategory(PRESSING_CATEGORY);
+        registry.addWorkstation(PRESSING_CATEGORY, EmiStack.of(ModItems.INDUSTRIAL_PRESS_ITEM.get()));
+        for (RecipeHolder<PressingRecipe> holder : registry.getRecipeManager().getAllRecipesFor(ModRecipes.PRESSING.get())) {
+            registry.addRecipe(new PressingEmiRecipe(PRESSING_CATEGORY, holder));
         }
     }
 }

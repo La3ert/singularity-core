@@ -1,0 +1,16 @@
+{
+  "type": "singularitycore:pressing",
+  "template": {
+    "item": "singularitycore:gear_die"
+  },
+  "input": {
+    "tag": "c:ingots/copper",
+    "count": 4
+  },
+  "result": {
+    "id": "singularitycore:copper_gear",
+    "count": 1
+  },
+  "energy": 6000,
+  "time": 100
+}
