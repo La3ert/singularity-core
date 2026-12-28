@@ -27,6 +27,20 @@
   "item.singularitycore.matter_t7": "Chaotic Matter (T7)",
   "item.singularitycore.matter_t8": "Singular Matter (T8)",
 
+  "item.singularitycore.matter_singularity_t1": "Stone Matter Singularity (T1)",
+  "item.singularitycore.matter_singularity_t2": "Industrial Matter Singularity (T2)",
+  "item.singularitycore.matter_singularity_t3": "Flux Matter Singularity (T3)",
+  "item.singularitycore.matter_singularity_t4": "Isotopic Matter Singularity (T4)",
+  "item.singularitycore.matter_singularity_t5": "Wyvern Matter Singularity (T5)",
+  "item.singularitycore.matter_singularity_t6": "Antimatter Singularity (T6)",
+  "item.singularitycore.matter_singularity_t7": "Chaotic Matter Singularity (T7)",
+  "item.singularitycore.matter_singularity_t8": "Omega Matter Singularity (T8)",
+
+  "item.singularitycore.singularity_alloy_t1": "Singularity Alloy Ingot (T1)",
+  "item.singularitycore.singularity_alloy_t2": "Singularity Alloy Ingot (T2)",
+  "item.singularitycore.singularity_alloy_t3": "Singularity Alloy Ingot (T3)",
+  "item.singularitycore.singularity_alloy_t4": "Singularity Alloy Ingot (T4)",
+
   "item.singularitycore.matter_sample_t1": "Matter Sample (T1)",
   "item.singularitycore.matter_sample_t2": "Matter Sample (T2)",
   "item.singularitycore.matter_sample_t3": "Matter Sample (T3)",

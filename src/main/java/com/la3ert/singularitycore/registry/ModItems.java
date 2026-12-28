@@ -8,7 +8,10 @@ import com.la3ert.singularitycore.galvanic.MetalOxideItem;
 import com.la3ert.singularitycore.matter.MatterGeneratorTier;
 import com.la3ert.singularitycore.matter.MatterItem;
 import com.la3ert.singularitycore.matter.MatterSampleItem;
+import com.la3ert.singularitycore.matter.MatterSingularityItem;
 import com.la3ert.singularitycore.matter.MatterTier;
+import com.la3ert.singularitycore.matter.SingularityAlloyItem;
+import com.la3ert.singularitycore.matter.SingularityAlloyTier;
 import com.la3ert.singularitycore.sideconfig.ConfigurationCardItem;
 import com.la3ert.singularitycore.solar.SolarPanelTier;
 import com.la3ert.singularitycore.upgrade.UpgradeItem;
@@ -25,6 +28,10 @@ public final class ModItems {
 
     public static final Map<MatterTier, DeferredItem<MatterItem>> MATTER = new EnumMap<>(MatterTier.class);
     public static final Map<MatterTier, DeferredItem<MatterSampleItem>> MATTER_SAMPLES = new EnumMap<>(MatterTier.class);
+    public static final Map<MatterTier, DeferredItem<MatterSingularityItem>> MATTER_SINGULARITIES =
+            new EnumMap<>(MatterTier.class);
+    public static final Map<SingularityAlloyTier, DeferredItem<SingularityAlloyItem>> SINGULARITY_ALLOYS =
+            new EnumMap<>(SingularityAlloyTier.class);
     public static final Map<MatterGeneratorTier, DeferredItem<BlockItem>> MATTER_GENERATOR_ITEMS =
             new EnumMap<>(MatterGeneratorTier.class);
     public static final Map<SolarPanelTier, DeferredItem<BlockItem>> SOLAR_PANEL_ITEMS =
@@ -56,6 +63,16 @@ public final class ModItems {
         for (MatterTier tier : MatterTier.values()) {
             MATTER.put(tier, ITEMS.register(tier.getMatterId(), () -> new MatterItem(tier, new Item.Properties())));
             MATTER_SAMPLES.put(tier, ITEMS.register(tier.getSampleId(), () -> new MatterSampleItem(tier, new Item.Properties())));
+            MATTER_SINGULARITIES.put(tier, ITEMS.register(
+                    "matter_singularity_" + tier.getId(),
+                    () -> new MatterSingularityItem(tier, new Item.Properties())
+            ));
+        }
+        for (SingularityAlloyTier tier : SingularityAlloyTier.values()) {
+            SINGULARITY_ALLOYS.put(tier, ITEMS.register(
+                    tier.getItemId(),
+                    () -> new SingularityAlloyItem(tier, new Item.Properties())
+            ));
         }
         for (MatterGeneratorTier tier : MatterGeneratorTier.values()) {
             MATTER_GENERATOR_ITEMS.put(
