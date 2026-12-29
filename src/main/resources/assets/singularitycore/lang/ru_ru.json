@@ -50,10 +50,14 @@
   "item.singularitycore.matter_singularity_t7": "Сингулярность хаотической материи (Т7)",
   "item.singularitycore.matter_singularity_t8": "Омега-сингулярность материи (Т8)",
 
-  "item.singularitycore.singularity_alloy_t1": "Сингулярный сплав (Т1)",
-  "item.singularitycore.singularity_alloy_t2": "Сингулярный сплав (Т2)",
-  "item.singularitycore.singularity_alloy_t3": "Сингулярный сплав (Т3)",
-  "item.singularitycore.singularity_alloy_t4": "Сингулярный сплав (Т4)",
+  "item.singularitycore.singularity_alloy_t1": "Сингулярный сплав камня (Т1)",
+  "item.singularitycore.singularity_alloy_t2": "Индустр. сингулярный сплав (Т2)",
+  "item.singularitycore.singularity_alloy_t3": "Флюкс-сингулярный сплав (Т3)",
+  "item.singularitycore.singularity_alloy_t4": "Изотопный сингулярный сплав (Т4)",
+  "item.singularitycore.singularity_alloy_t5": "Виверновый сингулярный сплав (Т5)",
+  "item.singularitycore.singularity_alloy_t6": "Сингулярный сплав антиматерии (Т6)",
+  "item.singularitycore.singularity_alloy_t7": "Хаотический сингулярный сплав (Т7)",
+  "item.singularitycore.singularity_alloy_t8": "Омега-сингулярный сплав (Т8)",
 
   "item.singularitycore.matter_sample_t1": "Образец материи (Т1)",
   "item.singularitycore.matter_sample_t2": "Образец материи (Т2)",
